@@ -4,17 +4,17 @@
 
   type Area = { title: string; href: ResolvedPathname; summary: string };
 
-  // The parts of the site. A link is `/` until its page exists.
+  // The parts of the site.
   const areas: Area[] = [
     {
       title: 'Start',
       href: resolve('/start/quick-start'),
-      summary: 'A first schema, & how ProtoPacket compares to other formats.',
+      summary: 'A first schema, how ProtoPacket compares to other formats, & guides to common tasks.',
     },
     {
       title: 'Schema',
       href: resolve('/schema/files'),
-      summary: 'The schema language: structs, messages, enums, variants, services & imports.',
+      summary: 'The schema language: structs, messages, enums, variants & services, & its compiler.',
     },
     {
       title: 'Format',

@@ -6,7 +6,7 @@
 
   type Menu = { label: string; href: ResolvedPathname; root: string; groups: MenuGroup[] };
 
-  // The menus of the site's areas. A menu with labeled groups lays them out in columns. A link is `/` until its page exists.
+  // The menus of the site's areas. A menu with labeled groups lays them out in columns.
   const menus: Menu[] = [
     {
       label: 'Start',
