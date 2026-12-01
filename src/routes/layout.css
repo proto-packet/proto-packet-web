@@ -29,6 +29,24 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  /* Text keeps more than one word on its last line. Headings even out their lines. */
+  p,
+  li,
+  dt,
+  dd,
+  summary,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
 }
 
 /* A wider tap area on touch screens, without moving the layout. */
