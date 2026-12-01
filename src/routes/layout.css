@@ -1,1 +1,32 @@
 @import 'tailwindcss';
+
+:root {
+  --background: #f8fafb;
+  --surface: #ffffff;
+  --foreground: #161a1f;
+  --muted: #545b64;
+  --border: #e1e5ea;
+  --primary: #0f6a8b;
+  --primary-foreground: #ffffff;
+  --ring: #0f6a8b;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
