@@ -10,6 +10,19 @@
   --primary-foreground: #ffffff;
   --ring: #0f6a8b;
 
+  /* The colors of highlighted code. */
+  --code-foreground: var(--foreground);
+  --code-background: var(--surface);
+  --code-token-keyword: var(--primary);
+  --code-token-function: #6d28d9;
+  --code-token-constant: #b45309;
+  --code-token-string: #15803d;
+  --code-token-string-expression: #15803d;
+  --code-token-comment: var(--muted);
+  --code-token-parameter: var(--foreground);
+  --code-token-punctuation: var(--muted);
+  --code-token-link: var(--primary);
+
   color-scheme: light;
 }
 
