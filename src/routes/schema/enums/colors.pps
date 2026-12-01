@@ -1,0 +1,29 @@
+// A color, with the tag numbers & the names of removed cases reserved.
+enum Color {
+    reserved 5 to 6, Yellow;
+
+    // Red.
+    Red = 1;
+
+    // Green.
+    Green = 2;
+
+    // Blue.
+    Blue = 3;
+}
+
+// A later version of the color, with one more case.
+enum ColorTwo {
+
+    // Red.
+    Red = 1;
+
+    // Green.
+    Green = 2;
+
+    // Blue.
+    Blue = 3;
+
+    // Alpha.
+    Alpha = 4;
+}
