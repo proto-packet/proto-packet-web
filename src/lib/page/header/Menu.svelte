@@ -46,7 +46,7 @@
         {
           items: [
             { label: 'Binary Format', href: resolve('/format/binary') },
-            { label: 'JSON & YAML', href: resolve('/') },
+            { label: 'JSON & YAML', href: resolve('/format/json-yaml') },
           ],
         },
       ],

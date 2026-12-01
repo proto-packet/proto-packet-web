@@ -7,7 +7,14 @@
   let { children }: LayoutProps = $props();
 
   // The pages of the Format area.
-  const sections: DocsSection[] = [{ pages: [{ label: 'Binary Format', href: resolve('/format/binary') }] }];
+  const sections: DocsSection[] = [
+    {
+      pages: [
+        { label: 'Binary Format', href: resolve('/format/binary') },
+        { label: 'JSON & YAML', href: resolve('/format/json-yaml') },
+      ],
+    },
+  ];
 </script>
 
 <DocsLayout label="Format" {sections}>
