@@ -41,18 +41,18 @@
 
     <h2>Use of the Site</h2>
     <p>
-      We grant you a limited, non-exclusive, non-transferable and revocable license to use the Site for your personal,
-      non-commercial use. You agree not to do any of the following.
+      We grant you a limited, non-exclusive, non-transferable and revocable license to use the Site for any lawful
+      purpose, including in your work. You agree not to do any of the following.
     </p>
     <ul>
       <li>Use the Site in any way that breaks a law or regulation.</li>
-      <li>
-        Scrape, crawl or harvest the Site's content or data by automated means, apart from search engines indexing the
-        Site for public search.
-      </li>
+      <li>Access the Site by automated means in a way that ignores the Site's robots.txt file.</li>
       <li>Interfere with or disrupt the Site or its servers, or put an unreasonable load on them.</li>
       <li>Try to gain unauthorized access to any part of the Site, its systems or other users' accounts.</li>
-      <li>Copy, republish or sell any part of the Site without our written permission.</li>
+      <li>
+        Copy, republish or sell any part of the Site without our written permission, apart from using its code examples
+        in your own work.
+      </li>
       <li>Use the Site to send spam, malware or other harmful material.</li>
     </ul>
     <p>You must be at least 13 years old to use the Site.</p>
