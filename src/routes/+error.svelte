@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import PageCentered from '#lib/page/PageCentered.svelte';
+  import { site_name } from '#lib/page/seo.ts';
 
   const action: string =
     'mt-8 cursor-pointer rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90';
@@ -16,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <title>{title} · ProtoPacket</title>
+  <title>{title} · {site_name}</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
