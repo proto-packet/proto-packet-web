@@ -30,7 +30,7 @@
           items: [
             { label: 'Schema Files', href: resolve('/schema/files') },
             { label: 'Types', href: resolve('/schema/types') },
-            { label: 'Structs', href: resolve('/') },
+            { label: 'Structs', href: resolve('/schema/structs') },
             { label: 'Messages', href: resolve('/schema/messages') },
             { label: 'Enums', href: resolve('/') },
             { label: 'Variants', href: resolve('/') },

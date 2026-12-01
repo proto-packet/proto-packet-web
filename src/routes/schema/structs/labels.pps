@@ -1,0 +1,25 @@
+// A point on a grid.
+struct Point {
+
+    // The x coordinate.
+    x: i32;
+
+    // The y coordinate.
+    y: i32;
+}
+
+// A label on a grid.
+struct Label {
+
+    // Where the label is.
+    point: Point;
+
+    // If the label is shown.
+    shown: bool;
+
+    // The size of the text, if it's set.
+    size: option<u8>;
+
+    // The text.
+    text: string;
+}

@@ -12,6 +12,7 @@
       pages: [
         { label: 'Schema Files', href: resolve('/schema/files') },
         { label: 'Types', href: resolve('/schema/types') },
+        { label: 'Structs', href: resolve('/schema/structs') },
         { label: 'Messages', href: resolve('/schema/messages') },
       ],
     },
