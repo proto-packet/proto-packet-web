@@ -144,9 +144,10 @@
       each case, like <code>as_circle</code>.
     </li>
     <li>
-      Every form encodes. <code>encoded_len</code> gets the length, <code>encode_to_slice</code> writes to a slice &
-      gets the length, & <code>encode_to_vec</code> writes to a new <code>Vec</code>.
+      Every form but ViewMut encodes. <code>encoded_len</code> gets the length, <code>encode_to_slice</code> writes to a
+      slice & gets the length, & <code>encode_to_vec</code> writes to a new <code>Vec</code>.
     </li>
+    <li>A ViewMut gets its View with <code>as_view</code>.</li>
     <li>
       A native type decodes with <code>decode_from_slice</code>, which checks the bytes first. A Ref or a Buf decodes
       with <code>decode</code>.

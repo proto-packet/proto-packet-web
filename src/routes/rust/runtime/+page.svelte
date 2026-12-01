@@ -63,7 +63,11 @@
       </tr>
     </tbody>
   </Table>
-  <p>The root has <code>Error</code>, the error of reading or writing an encoded value.</p>
+  <p>
+    The root has <code>Error</code>, the error of reading or writing an encoded value. With the <code>serde</code>
+    feature it also has the <code>serde</code> crate, which the generated code uses, so a crate of generated code doesn't
+    depend on serde itself.
+  </p>
 
   <h2 id="types">Types</h2>
   <ul>
