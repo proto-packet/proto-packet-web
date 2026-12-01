@@ -47,6 +47,18 @@
   h4 {
     text-wrap: balance;
   }
+
+  /* A visitor who asks for less motion gets none. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 /* A wider tap area on touch screens, without moving the layout. */
