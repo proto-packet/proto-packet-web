@@ -7,7 +7,14 @@
   let { children }: LayoutProps = $props();
 
   // The pages of the Start area.
-  const sections: DocsSection[] = [{ pages: [{ label: 'Quick Start', href: resolve('/start/quick-start') }] }];
+  const sections: DocsSection[] = [
+    {
+      pages: [
+        { label: 'Quick Start', href: resolve('/start/quick-start') },
+        { label: 'Why ProtoPacket', href: resolve('/start/why-protopacket') },
+      ],
+    },
+  ];
 </script>
 
 <DocsLayout label="Start" {sections}>

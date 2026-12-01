@@ -22,12 +22,13 @@
         A language-neutral serialization framework. A schema declares the types, & the compiler generates the code that
         reads & writes them.
       </p>
-      <!-- A link is `/` until its page exists. -->
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={resolve('/start/quick-start')} class="{button} bg-primary text-primary-foreground hover:opacity-90">
           Quick Start
         </a>
-        <a href={resolve('/')} class="{button} bg-surface ring-1 ring-border hover:ring-primary">Why ProtoPacket</a>
+        <a href={resolve('/start/why-protopacket')} class="{button} bg-surface ring-1 ring-border hover:ring-primary">
+          Why ProtoPacket
+        </a>
       </div>
     </div>
     <div class="min-w-0">

@@ -16,7 +16,7 @@
         {
           items: [
             { label: 'Quick Start', href: resolve('/start/quick-start') },
-            { label: 'Why ProtoPacket', href: resolve('/') },
+            { label: 'Why ProtoPacket', href: resolve('/start/why-protopacket') },
           ],
         },
       ],
