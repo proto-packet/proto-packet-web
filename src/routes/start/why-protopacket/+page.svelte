@@ -20,7 +20,11 @@
   <p>The type system is the main reason for ProtoPacket.</p>
   <Table>
     <thead>
-      <tr><th></th><th>ProtoPacket</th><th>Protocol Buffers</th><th>FlatBuffers</th><th>Cap'n Proto</th></tr>
+      <tr>
+        <th><span class="sr-only">Feature</span></th><th>ProtoPacket</th><th>Protocol Buffers</th><th>
+          FlatBuffers
+        </th><th>Cap'n Proto</th>
+      </tr>
     </thead>
     <tbody>
       <tr><td>8 & 16-bit integers</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
@@ -53,7 +57,7 @@
   </p>
   <Table>
     <thead>
-      <tr><th></th><th>Decode</th><th>Encode</th><th>Read One Field</th></tr>
+      <tr><th><span class="sr-only">Format</span></th><th>Decode</th><th>Encode</th><th>Read One Field</th></tr>
     </thead>
     <tbody>
       <tr><td>ProtoPacket struct</td><td>151 / 1.3</td><td>33 / 6</td><td>47 / 0.3</td></tr>
@@ -74,7 +78,7 @@
   <p>The kilobytes per 1,000 records, compressed with zstd.</p>
   <Table>
     <thead>
-      <tr><th></th><th>Mixed Fields</th><th>12 Numbers</th></tr>
+      <tr><th><span class="sr-only">Format</span></th><th>Mixed Fields</th><th>12 Numbers</th></tr>
     </thead>
     <tbody>
       <tr><td>ProtoPacket struct</td><td>46</td><td>27</td></tr>
