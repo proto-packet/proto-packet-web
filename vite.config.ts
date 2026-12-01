@@ -12,6 +12,8 @@ export default defineConfig({
         runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true),
       },
       adapter: adapter(),
+      // The site is served from the domain root, so links and redirects are plain `/` paths.
+      paths: { relative: false },
     }),
   ],
 });
