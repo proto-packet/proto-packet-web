@@ -16,6 +16,7 @@ const languages: Record<string, string> = {
   sh: 'shellscript',
   json: 'json',
   yaml: 'yaml',
+  txt: 'text',
 };
 
 // The colors are the `--code-*` variables of `layout.css`.

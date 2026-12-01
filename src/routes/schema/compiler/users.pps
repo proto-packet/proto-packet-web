@@ -1,0 +1,6 @@
+message User {
+    reserved 2, email;
+
+    id: u64 = 1;
+    email: string = 3;
+}

@@ -1,0 +1,12 @@
+error[V_RESERVED_NAME]: the name `email` is reserved in `User`
+ --> schema/users.pps:5:5
+  |
+5 |     email: string = 3;
+  |     ^^^^^
+  |
+ --> schema/users.pps:2:17
+  |
+2 |     reserved 2, email;
+  |                 ^^^^^ --- reserved here
+  |
+

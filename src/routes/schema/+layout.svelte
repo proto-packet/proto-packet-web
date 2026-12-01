@@ -17,6 +17,7 @@
         { label: 'Enums', href: resolve('/schema/enums') },
         { label: 'Variants', href: resolve('/schema/variants') },
         { label: 'Services', href: resolve('/schema/services') },
+        { label: 'Compiler', href: resolve('/schema/compiler') },
       ],
     },
   ];
