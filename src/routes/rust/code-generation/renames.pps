@@ -1,0 +1,9 @@
+// A struct renamed in Rust, with a renamed field.
+struct Coords {
+    config rust.name = "Vec3";
+
+    // A field renamed in Rust.
+    x: u32 {
+        config rust.name = "first";
+    };
+}

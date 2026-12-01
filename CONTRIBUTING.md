@@ -23,3 +23,4 @@ The tag is based on the code or feature that was changed in the commit.
 - `[start]`: the Start pages: the Quick Start, Why ProtoPacket, etc.
 - `[format]`: the Format pages: the binary format, JSON & YAML, etc.
 - `[schema]`: the Schema pages: the schema files, the types, structs, messages, etc.
+- `[rust]`: the Rust pages: the code generation, the runtime, etc.

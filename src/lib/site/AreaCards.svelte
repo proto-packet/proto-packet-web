@@ -23,7 +23,7 @@
     },
     {
       title: 'Rust',
-      href: resolve('/'),
+      href: resolve('/rust/code-generation'),
       summary: 'The generated Rust code & the runtime library it uses.',
     },
   ];

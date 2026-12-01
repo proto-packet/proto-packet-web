@@ -54,13 +54,13 @@
     },
     {
       label: 'Rust',
-      href: resolve('/'),
+      href: resolve('/rust/code-generation'),
       root: '/rust',
       groups: [
         {
           items: [
-            { label: 'Code Generation', href: resolve('/') },
-            { label: 'Runtime', href: resolve('/') },
+            { label: 'Code Generation', href: resolve('/rust/code-generation') },
+            { label: 'Runtime', href: resolve('/rust/runtime') },
           ],
         },
       ],

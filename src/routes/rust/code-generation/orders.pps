@@ -1,0 +1,36 @@
+// A color.
+enum Color {
+
+    // Red.
+    Red = 1;
+
+    // Green.
+    Green = 2;
+}
+
+// A label on an order.
+struct Label {
+
+    // The text.
+    text: string;
+
+    // The color.
+    color: option<Color>;
+}
+
+// An order.
+message Order {
+
+    // The id of the order.
+    id: u64 = 1;
+
+    // The names of the items.
+    items: []string = 2;
+}
+
+// The orders.
+service Orders {
+
+    // Places an order, & gets its id.
+    place: Order returns u64;
+}
