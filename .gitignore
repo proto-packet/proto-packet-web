@@ -1,17 +1,18 @@
+# Mac
+.DS_Store
+Thumbs.db
+
+# JetBrains
+.idea/
+*.iml
+
+# Node
 node_modules
 
 # Output
-.output
-.vercel
-.netlify
 .wrangler
 .cloudflare
 /.svelte-kit
-/build
-
-# OS
-.DS_Store
-Thumbs.db
 
 # Env
 .env
