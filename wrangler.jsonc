@@ -5,5 +5,6 @@
   "compatibility_date": "2026-11-29",
   "routes": [{ "pattern": "protopacket.com", "custom_domain": true }],
   "cache": { "enabled": true },
+  "vars": { "GA_MEASUREMENT_ID": "" },
   "observability": { "enabled": true },
 }

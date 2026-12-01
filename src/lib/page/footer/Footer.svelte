@@ -1,14 +1,15 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import type { ResolvedPathname } from '$app/types';
+  import { open_cookie_settings } from '#lib/page/analytics/analytics.svelte.ts';
   import LogoMark from '#lib/page/LogoMark.svelte';
   import PageCentered from '#lib/page/PageCentered.svelte';
   import Legal from './Legal.svelte';
 
-  // A footer link. It can point at a part of its page.
-  type FooterLink = { label: string; href: ResolvedPathname; hash?: string };
+  // A footer link. It can point at a part of its page, or run an action in place of a page.
+  type FooterLink = { label: string; href: ResolvedPathname; hash?: string } | { label: string; onclick: () => void };
 
-  // The footer's links, in labeled columns. A link is `/` until its page exists.
+  // The footer's links, in labeled columns.
   const groups: { label: string; links: FooterLink[] }[] = [
     {
       label: 'Explore',
@@ -29,6 +30,7 @@
       links: [
         { label: 'Privacy Policy', href: resolve('/privacy') },
         { label: 'Terms of Service', href: resolve('/terms') },
+        { label: 'Cookie Settings', onclick: () => void open_cookie_settings() },
       ],
     },
   ];
@@ -57,9 +59,19 @@
               <ul class="mt-3 space-y-2 text-sm font-medium">
                 {#each group.links as link (link.label)}
                   <li>
-                    <a href="{link.href}{link.hash ?? ''}" class="tap-area underline-offset-4 hover:underline">
-                      {link.label}
-                    </a>
+                    {#if 'onclick' in link}
+                      <button
+                        type="button"
+                        onclick={link.onclick}
+                        class="tap-area cursor-pointer underline-offset-4 hover:underline"
+                      >
+                        {link.label}
+                      </button>
+                    {:else}
+                      <a href="{link.href}{link.hash ?? ''}" class="tap-area underline-offset-4 hover:underline">
+                        {link.label}
+                      </a>
+                    {/if}
                   </li>
                 {/each}
               </ul>

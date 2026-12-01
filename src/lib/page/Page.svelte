@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import Analytics from '#lib/page/analytics/Analytics.svelte';
   import Footer from '#lib/page/footer/Footer.svelte';
   import Header from '#lib/page/header/Header.svelte';
 
@@ -18,4 +19,5 @@
     {@render children()}
   </main>
   <Footer />
+  <Analytics />
 </div>

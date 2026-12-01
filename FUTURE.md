@@ -10,4 +10,3 @@ This document lists the planned work that is not started yet.
 ## Page
 
 - Add the search bar and the search page.
-- Add Google Analytics, with a cookie banner for the eurozone.
