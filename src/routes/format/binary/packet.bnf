@@ -1,0 +1,4 @@
+packet       = value(Root) ;
+
+value(T)     = scalar(T) | enum | struct(T) | message(T) | variant(T)
+             | array(N, E) | list(E) | map(K, V) | optional(T) ;

@@ -18,7 +18,7 @@
     },
     {
       title: 'Format',
-      href: resolve('/'),
+      href: resolve('/format/binary'),
       summary: 'The bytes of a packet, & how a value is written in JSON & YAML.',
     },
     {

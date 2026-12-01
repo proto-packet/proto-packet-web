@@ -1,0 +1,6 @@
+message(M)   = ε             # no field is present
+             | count, count * tag, (count - 1) * end, count * field ;
+
+count        = u16 ;         # 1 or more
+field        = value(F)
+             | { byte } ;    # a field the reader doesn't know, which it keeps as it is

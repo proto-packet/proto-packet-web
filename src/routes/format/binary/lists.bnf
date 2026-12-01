@@ -1,0 +1,7 @@
+list(E)      = ε                                # no elements
+             | value(E), { value(E) }           # E is fixed-size & not bool: the count is
+                                                # the length over the size
+             | bool-byte, { bool-byte }         # E is bool
+             | n, (n - 1) * end, n * value(E) ; # E is variable-size or has no size
+
+n            = u32 ;                            # 1 or more

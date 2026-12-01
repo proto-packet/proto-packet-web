@@ -1,0 +1,4 @@
+array(N, E)  = N * value(E)                     # E is fixed-size & not bool
+             | ceil(N / 8) * byte               # E is bool: N bool-bits
+             | (N - 1) * end, N * value(E)      # E is variable-size
+             | ε ;                              # E has no size

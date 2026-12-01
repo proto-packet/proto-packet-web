@@ -1,0 +1,5 @@
+map(K, V)    = ε                                # no entries
+             | keys-end, list(K), array(n, V) ; # n is the number of keys
+
+keys-end     = u32 ;                            # where the keys end, from the start of the
+                                                # map, more than 4

@@ -40,12 +40,12 @@
     },
     {
       label: 'Format',
-      href: resolve('/'),
+      href: resolve('/format/binary'),
       root: '/format',
       groups: [
         {
           items: [
-            { label: 'Binary Format', href: resolve('/') },
+            { label: 'Binary Format', href: resolve('/format/binary') },
             { label: 'JSON & YAML', href: resolve('/') },
           ],
         },

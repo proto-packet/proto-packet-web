@@ -1,0 +1,4 @@
+variant(V)   = tag, case ;   # the case goes to the end of the variant
+
+case         = value(C)
+             | { byte } ;    # a case the reader doesn't know, which it keeps as it is

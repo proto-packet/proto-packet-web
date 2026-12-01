@@ -1,0 +1,13 @@
+struct(S)    = header, tail ;
+
+# V is the number of variable-size fields, with no ends when V <= 1
+header       = { fixed-field }, bits, (V - 1) * end ;
+fixed-field  = value(F) ;    # each fixed-size field in declaration order, zeros when absent
+
+# B bits: one for each bool field & each presence bit, in declaration order,
+# from the least significant bit
+bits         = ceil(B / 8) * byte ;
+
+tail         = V * entry ;   # each variable-size field in declaration order
+entry        = value(F)
+             | ε ;           # an absent optional field

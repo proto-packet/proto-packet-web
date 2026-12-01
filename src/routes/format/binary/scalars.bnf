@@ -1,0 +1,28 @@
+u8   | i8    = byte ;
+u16  | i16   = 2 * byte ;
+u32  | i32   = 4 * byte ;
+u64  | i64   = 8 * byte ;
+u128 | i128  = 16 * byte ;
+
+f32          = 4 * byte ;    # IEEE 754, NaN is only 7FC00000, & there is no -0.0
+f64          = 8 * byte ;    # IEEE 754, NaN is only 7FF8000000000000, & there is no -0.0
+
+char         = u32 ;         # 0x0 to 0xD7FF, or 0xE000 to 0x10FFFF
+uuid         = 16 * byte ;   # in the order of its string form
+string       = { byte } ;    # well-formed UTF-8, with no length & no terminator
+
+# bits from the least significant bit of each byte, with the count of unused bits
+# in the last byte first, 0 to 7; the unused bits are 0, & no bits are no bytes
+bitset       = [ unused , byte , { byte } ] ;
+
+date         = i32 ;         # days since 1970-01-01
+millitime    = i64 ;         # milliseconds since 1970-01-01 00:00:00 UTC
+microtime    = i64 ;         # microseconds since then
+nanotime     = i64 ;         # nanoseconds since then
+duration     = i64 ;         # nanoseconds
+
+bool-bit     = 0 | 1 ;       # a bool of a struct, an array or the values of a map
+bool-byte    = 0x00 | 0x01 ; # a bool anywhere else
+unused       = byte ;        # the count of unused bits of a bitset
+tag          = u16 ;         # a tag number, 1 to 65,535
+end          = u32 ;         # where a value ends, from the start of its end list

@@ -1,0 +1,1 @@
+enum         = tag ;         # an absent optional enum is 0x0000
