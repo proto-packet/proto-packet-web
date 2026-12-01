@@ -1,0 +1,80 @@
+<script lang="ts">
+  import { resolve } from '$app/paths';
+  import { page } from '$app/state';
+  import type { ResolvedPathname } from '$app/types';
+  import MenuItem, { type MenuGroup } from './MenuItem.svelte';
+
+  type Menu = { label: string; href: ResolvedPathname; root: string; groups: MenuGroup[] };
+
+  // The menus of the site's areas. A menu with labeled groups lays them out in columns. A link is `/` until its page exists.
+  const menus: Menu[] = [
+    {
+      label: 'Start',
+      href: resolve('/'),
+      root: '/start',
+      groups: [
+        {
+          items: [
+            { label: 'Quick Start', href: resolve('/') },
+            { label: 'Why ProtoPacket', href: resolve('/') },
+          ],
+        },
+      ],
+    },
+    {
+      label: 'Schema',
+      href: resolve('/'),
+      root: '/schema',
+      groups: [
+        {
+          items: [
+            { label: 'Structs', href: resolve('/') },
+            { label: 'Messages', href: resolve('/') },
+            { label: 'Enums', href: resolve('/') },
+            { label: 'Variants', href: resolve('/') },
+            { label: 'Services', href: resolve('/') },
+            { label: 'Imports', href: resolve('/') },
+          ],
+        },
+      ],
+    },
+    {
+      label: 'Format',
+      href: resolve('/'),
+      root: '/format',
+      groups: [
+        {
+          items: [
+            { label: 'Binary Format', href: resolve('/') },
+            { label: 'JSON & YAML', href: resolve('/') },
+          ],
+        },
+      ],
+    },
+    {
+      label: 'Rust',
+      href: resolve('/'),
+      root: '/rust',
+      groups: [
+        {
+          items: [
+            { label: 'Code Generation', href: resolve('/') },
+            { label: 'Runtime', href: resolve('/') },
+          ],
+        },
+      ],
+    },
+  ];
+
+  function is_active(root: string): boolean {
+    return page.url.pathname === root || page.url.pathname.startsWith(`${root}/`);
+  }
+</script>
+
+<nav aria-label="Primary" class="min-w-0">
+  <ul class="flex flex-wrap items-center gap-0.5">
+    {#each menus as menu (menu.label)}
+      <MenuItem label={menu.label} href={menu.href} groups={menu.groups} active={is_active(menu.root)} />
+    {/each}
+  </ul>
+</nav>

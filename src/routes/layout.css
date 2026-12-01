@@ -30,3 +30,16 @@
     color: var(--color-foreground);
   }
 }
+
+/* A wider tap area on touch screens, without moving the layout. */
+@utility tap-area {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.5rem -0.25rem;
+    }
+  }
+}
