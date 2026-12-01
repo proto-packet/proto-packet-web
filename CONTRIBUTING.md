@@ -19,3 +19,4 @@ The tag is based on the code or feature that was changed in the commit.
 - `[svelte]`: the project setup, typically anything focused outside the `src` folder.
 - `[site]`: the single site-wide pages: the home page, the error pages, etc.
 - `[page]`: the page shell shared by every page: the layout, header, footer, etc.
+- `[docs]`: the parts shared by the docs pages: the docs layout, the code blocks, etc.
