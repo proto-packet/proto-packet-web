@@ -7,7 +7,14 @@
   let { children }: LayoutProps = $props();
 
   // The pages of the Schema area.
-  const sections: DocsSection[] = [{ pages: [{ label: 'Schema Files', href: resolve('/schema/files') }] }];
+  const sections: DocsSection[] = [
+    {
+      pages: [
+        { label: 'Schema Files', href: resolve('/schema/files') },
+        { label: 'Types', href: resolve('/schema/types') },
+      ],
+    },
+  ];
 </script>
 
 <DocsLayout label="Schema" {sections}>

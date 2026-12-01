@@ -1,0 +1,25 @@
+// A struct that holds itself.
+struct Node {
+
+    // The value.
+    value: u32;
+
+    // The next node.
+    next: box option<Node>;
+}
+
+// A variant that holds itself.
+variant Expression {
+
+    // A number.
+    Number: i64 = 1;
+
+    // The negation of an expression.
+    Negate: box Expression = 2;
+
+    // A pair of expressions.
+    Pair: box [2]Expression = 3;
+
+    // The expressions of a list, which needs no box.
+    All: []Expression = 4;
+}
