@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package shop.orders;
+
+import "google/protobuf/timestamp.proto";
+
+// An order.
+message Order {
+  reserved 4;
+  reserved "coupon";
+
+  // The id of the order.
+  uint64 id = 1;
+
+  // The name of the customer.
+  string customer = 2;
+
+  // The status of the order.
+  Status status = 3;
+
+  // When the order was placed.
+  google.protobuf.Timestamp placed_at = 5;
+
+  // The items.
+  repeated Item items = 6;
+
+  // The labels, by their names.
+  map<string, string> labels = 7;
+
+  // The priority.
+  optional uint32 priority = 8;
+
+  // How the order is paid.
+  oneof payment {
+
+    // By card, with its token.
+    string card = 9;
+
+    // In cash, in cents.
+    uint64 cash = 10;
+  }
+}
+
+// An item of an order.
+message Item {
+
+  // The id of the product.
+  uint32 product = 1;
+
+  // The number of the product.
+  uint32 quantity = 2;
+}
+
+// The status of an order.
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_PLACED = 1;
+  STATUS_SHIPPED = 2;
+}
+
+// The orders.
+service Orders {
+
+  // Places an order, & returns its id.
+  rpc Place(Order) returns (PlaceResponse);
+}
+
+// The id of a placed order.
+message PlaceResponse {
+
+  // The id of the order.
+  uint64 id = 1;
+}

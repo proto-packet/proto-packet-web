@@ -11,6 +11,7 @@ const suffix: string = '?highlight';
 const languages: Record<string, string> = {
   pps: 'pps',
   bnf: 'bnf',
+  proto: 'proto',
   rs: 'rust',
   toml: 'toml',
   sh: 'shellscript',
@@ -49,7 +50,7 @@ export function highlight(): Plugin {
       this.addWatchFile(file);
       highlighter ??= createHighlighter({
         themes: [theme],
-        langs: [schema_language, grammar_language, 'rust', 'toml', 'shellscript', 'json', 'yaml'],
+        langs: [schema_language, grammar_language, 'proto', 'rust', 'toml', 'shellscript', 'json', 'yaml'],
       });
       const code = (await readFile(file, 'utf8')).trimEnd();
       const html = (await highlighter).codeToHtml(code, { lang, theme: 'site' });

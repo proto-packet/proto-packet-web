@@ -1,0 +1,51 @@
+// An order.
+message Order {
+
+    // The id of the order.
+    id: u64 = 1;
+
+    // The name of the customer.
+    customer: string = 2;
+
+    // The status of the order.
+    status: Status = 3;
+
+    // The coupon code.
+    coupon: string = 4;
+
+    // How the order is paid.
+    payment: Payment = 5;
+
+    // The items.
+    items: []Item = 6;
+}
+
+// An item of an order.
+struct Item {
+
+    // The id of the product.
+    product: u32;
+
+    // The number of the product.
+    quantity: u16;
+}
+
+// The status of an order.
+enum Status {
+
+    // Placed.
+    Placed = 1;
+
+    // Shipped.
+    Shipped = 2;
+}
+
+// How an order is paid.
+variant Payment {
+
+    // By card, with its token.
+    Card: string = 1;
+
+    // In cash, in cents.
+    Cash: u64 = 2;
+}

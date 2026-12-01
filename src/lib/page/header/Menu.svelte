@@ -17,6 +17,8 @@
           items: [
             { label: 'Quick Start', href: resolve('/start/quick-start') },
             { label: 'Why ProtoPacket', href: resolve('/start/why-protopacket') },
+            { label: 'Changing a Schema', href: resolve('/start/changing-a-schema') },
+            { label: 'Moving from Protocol Buffers', href: resolve('/start/moving-from-protocol-buffers') },
           ],
         },
       ],
