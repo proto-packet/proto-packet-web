@@ -21,35 +21,17 @@
 
 <Prose>
   <h2 id="commands">Commands</h2>
-  <Table>
-    <thead>
-      <tr><th>Command</th><th>Use</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>packet compile &lt;source&gt; &lt;target&gt;</code></td>
-        <td>Compiles the project in the source folder to Rust code in the target folder.</td>
-      </tr>
-      <tr>
-        <td><code>packet gen &lt;file&gt;</code></td>
-        <td>
-          Generates the Rust code of a schema file & prints its files. With <code>--root &lt;folder&gt;</code> the file is
-          in the project of the folder, & without it the file is a project of its own.
-        </td>
-      </tr>
-      <tr>
-        <td><code>packet validate &lt;file&gt;</code></td>
-        <td>Validates a schema file & prints its semantic tree.</td>
-      </tr>
-      <tr>
-        <td><code>packet parse &lt;file&gt;</code></td>
-        <td>Parses a schema file & prints its syntax tree.</td>
-      </tr>
-    </tbody>
-  </Table>
-  <p>
-    With <code>--serde</code>, <code>compile</code> & <code>gen</code> also implement serde for the generated types.
-  </p>
+  <ul>
+    <li>
+      <code>packet compile &lt;source&gt; &lt;target&gt;</code> compiles the project in the source folder to Rust code in
+      the target folder.
+    </li>
+    <li><code>packet gen &lt;file&gt;</code> generates the Rust code of a schema file & prints its files.</li>
+    <li>
+      With <code>--serde</code>, <code>compile</code> & <code>gen</code> also implement serde for the generated types.
+    </li>
+    <li>The <a href={resolve('/schema/compiler')}>Compiler</a> page has every command & error.</li>
+  </ul>
 
   <h2 id="files">Files</h2>
   <p>This page's examples are of one schema file in the project of the <code>schema</code> folder.</p>
