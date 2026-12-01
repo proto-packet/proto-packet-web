@@ -1,0 +1,15 @@
+<script lang="ts">
+  import { resolve } from '$app/paths';
+  import DocsLayout from '#lib/docs/DocsLayout.svelte';
+  import type { DocsSection } from '#lib/docs/docs_page.ts';
+  import type { LayoutProps } from './$types';
+
+  let { children }: LayoutProps = $props();
+
+  // The pages of the Schema area.
+  const sections: DocsSection[] = [{ pages: [{ label: 'Schema Files', href: resolve('/schema/files') }] }];
+</script>
+
+<DocsLayout label="Schema" {sections}>
+  {@render children()}
+</DocsLayout>

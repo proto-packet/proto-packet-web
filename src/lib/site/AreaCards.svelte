@@ -13,7 +13,7 @@
     },
     {
       title: 'Schema',
-      href: resolve('/'),
+      href: resolve('/schema/files'),
       summary: 'The schema language: structs, messages, enums, variants, services & imports.',
     },
     {

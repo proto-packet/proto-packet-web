@@ -23,17 +23,18 @@
     },
     {
       label: 'Schema',
-      href: resolve('/'),
+      href: resolve('/schema/files'),
       root: '/schema',
       groups: [
         {
           items: [
+            { label: 'Schema Files', href: resolve('/schema/files') },
+            { label: 'Types', href: resolve('/') },
             { label: 'Structs', href: resolve('/') },
             { label: 'Messages', href: resolve('/') },
             { label: 'Enums', href: resolve('/') },
             { label: 'Variants', href: resolve('/') },
             { label: 'Services', href: resolve('/') },
-            { label: 'Imports', href: resolve('/') },
           ],
         },
       ],

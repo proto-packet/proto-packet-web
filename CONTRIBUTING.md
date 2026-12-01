@@ -22,3 +22,4 @@ The tag is based on the code or feature that was changed in the commit.
 - `[docs]`: the parts shared by the docs pages: the docs layout, the code blocks, etc.
 - `[start]`: the Start pages: the Quick Start, Why ProtoPacket, etc.
 - `[format]`: the Format pages: the binary format, JSON & YAML, etc.
+- `[schema]`: the Schema pages: the schema files, the types, structs, messages, etc.

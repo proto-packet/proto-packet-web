@@ -1,0 +1,13 @@
+// A user, with the tag numbers & the name of removed fields reserved.
+message User {
+    reserved 3, 5 to 7, nickname;
+
+    // The id of the user.
+    id: u64 = 1;
+
+    // The name of the user.
+    name: string = 2;
+
+    // The email address of the user.
+    email: string = 4;
+}
