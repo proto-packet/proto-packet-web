@@ -10,12 +10,12 @@
   const menus: Menu[] = [
     {
       label: 'Start',
-      href: resolve('/'),
+      href: resolve('/start/quick-start'),
       root: '/start',
       groups: [
         {
           items: [
-            { label: 'Quick Start', href: resolve('/') },
+            { label: 'Quick Start', href: resolve('/start/quick-start') },
             { label: 'Why ProtoPacket', href: resolve('/') },
           ],
         },

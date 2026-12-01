@@ -14,7 +14,7 @@
       label: 'Explore',
       links: [
         { label: 'Home', href: resolve('/') },
-        { label: 'Quick Start', href: resolve('/') },
+        { label: 'Quick Start', href: resolve('/start/quick-start') },
       ],
     },
     {

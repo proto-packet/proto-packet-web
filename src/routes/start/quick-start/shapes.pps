@@ -1,0 +1,19 @@
+// A point on a grid.
+struct Point {
+
+    // The x coordinate.
+    x: i32;
+
+    // The y coordinate.
+    y: i32;
+}
+
+// A shape on the grid.
+message Shape {
+
+    // The name of the shape.
+    name: string = 1;
+
+    // The corners of the shape.
+    corners: []Point = 2;
+}

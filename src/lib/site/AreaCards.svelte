@@ -8,7 +8,7 @@
   const areas: Area[] = [
     {
       title: 'Start',
-      href: resolve('/'),
+      href: resolve('/start/quick-start'),
       summary: 'A first schema, & how ProtoPacket compares to other formats.',
     },
     {

@@ -20,3 +20,4 @@ The tag is based on the code or feature that was changed in the commit.
 - `[site]`: the single site-wide pages: the home page, the error pages, etc.
 - `[page]`: the page shell shared by every page: the layout, header, footer, etc.
 - `[docs]`: the parts shared by the docs pages: the docs layout, the code blocks, etc.
+- `[start]`: the Start pages: the Quick Start, Why ProtoPacket, etc.
