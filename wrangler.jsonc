@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "proto-packet-web",
-  "account_id": "4a4bba3e2df525df01c99bae8307cbc5",
+  "account_id": "dfe3f891c6a38dfd5589b768e918cc83",
   "compatibility_date": "2026-11-29",
   "routes": [{ "pattern": "protopacket.com", "custom_domain": true }],
   "cache": { "enabled": true },
