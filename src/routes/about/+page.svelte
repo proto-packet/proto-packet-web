@@ -11,7 +11,8 @@
 <PageContent>
   <PageHeader title="About">
     <p class="max-w-3xl text-base">
-      ProtoPacket is a language-neutral serialization framework. This site holds its docs.
+      ProtoPacket is a language-neutral serialization framework. Its compiler & runtime are under the MIT license. This
+      site holds its docs.
     </p>
   </PageHeader>
 
