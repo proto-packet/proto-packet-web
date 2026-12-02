@@ -15,7 +15,10 @@
 />
 
 <PageHeader title="Runtime">
-  <p>The <code>proto-packet</code> crate, which the generated code depends on.</p>
+  <p>
+    The <code>proto-packet</code> crate, which the generated code depends on. Its API docs are on
+    <a href="https://docs.rs/proto-packet">docs.rs</a>.
+  </p>
 </PageHeader>
 
 <Prose>
