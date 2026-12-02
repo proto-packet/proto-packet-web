@@ -17,7 +17,7 @@
 
 <Prose>
   <h2 id="commands">Commands</h2>
-  <Table>
+  <Table stack>
     <thead>
       <tr><th>Command</th><th>Use</th></tr>
     </thead>
@@ -68,7 +68,7 @@
 
   <h2 id="parse-errors">Parse Errors</h2>
   <p>A parse error is a schema file that doesn't follow the grammar.</p>
-  <Table>
+  <Table stack>
     <thead>
       <tr><th>Code</th><th>Cause</th></tr>
     </thead>
@@ -132,7 +132,7 @@
 
   <h2 id="validate-errors">Validate Errors</h2>
   <p>A validate error is a schema file that follows the grammar but breaks a rule of the language.</p>
-  <Table>
+  <Table stack>
     <thead>
       <tr><th>Code</th><th>Cause</th></tr>
     </thead>
@@ -199,7 +199,7 @@
 
   <h2 id="link-errors">Link Errors</h2>
   <p>A link error is a name that crosses files, or a type that holds itself.</p>
-  <Table>
+  <Table stack>
     <thead>
       <tr><th>Code</th><th>Cause</th></tr>
     </thead>
@@ -226,7 +226,7 @@
 
   <h2 id="generate-errors">Generate Errors</h2>
   <p>A generate error is a name that doesn't work in Rust.</p>
-  <Table>
+  <Table stack>
     <thead>
       <tr><th>Code</th><th>Cause</th></tr>
     </thead>
@@ -285,7 +285,7 @@
 
   <h2 id="compile-errors">Compile Errors</h2>
   <p>A compile error is a problem with the project's folders & files, or a struct too large to write.</p>
-  <Table>
+  <Table stack>
     <thead>
       <tr><th>Code</th><th>Cause</th></tr>
     </thead>
