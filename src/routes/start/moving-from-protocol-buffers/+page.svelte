@@ -28,7 +28,9 @@
   <h2 id="messages">Messages</h2>
   <ul>
     <li>A message is a <a href={resolve('/schema/messages')}>message</a>.</li>
-    <li>A field number is a tag number, which is from 1 to 65,535.</li>
+    <li>
+      A field number is a tag number. A tag number is from 1 to 65,535, & a field number is from 1 to 536,870,911.
+    </li>
     <li>The type of a field goes after its name, so <code>uint64 id = 1;</code> is <code>id: u64 = 1;</code>.</li>
     <li>
       Every field of a message can be absent, & a present field keeps its value, even a zero. So
