@@ -25,27 +25,40 @@
 </PageHeader>
 
 <Prose>
+  <h2 id="notation">Notation</h2>
   <ul>
+    <li><code>a, b</code> is <code>a</code> then <code>b</code>.</li>
     <li><code>n * x</code> is <code>x</code> exactly <code>n</code> times.</li>
     <li><code>{'{ x }'}</code> is <code>x</code> any number of times.</li>
+    <li><code>[ x ]</code> is <code>x</code> or no bytes.</li>
+    <li><code>a | b</code> is <code>a</code> or <code>b</code>.</li>
     <li><code>ε</code> is no bytes.</li>
-    <li><code>|</code> is a choice.</li>
     <li>A rule with a type, like <code>struct(S)</code>, is the bytes of a value of that type.</li>
+  </ul>
+
+  <h2 id="rules">Rules</h2>
+  <ul>
     <li>The bytes never say what type a value is, so a reader needs the schema.</li>
-    <li>A value never stores its own length.</li>
-    <li>The packet is the whole buffer, & every inner value gets its length from what holds it.</li>
+    <li>
+      A value never stores its own length: the packet is the whole buffer, & every inner value gets its length from what
+      holds it.
+    </li>
+    <li>Every value has exactly one encoding, & a reader rejects anything else.</li>
     <li>Every number is little-endian, there is no padding, & unused bits are 0.</li>
-    <li>Every value has exactly one encoding, & readers reject anything else.</li>
+    <li>A <code>box</code> doesn't change the bytes.</li>
+    <li>The request & the response of a call of a service are each a packet.</li>
+  </ul>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
     <li>A struct, a message or a variant is a level, & a packet nests at most 64 levels.</li>
     <li>
       A reader doesn't check the bytes of a field or a case it doesn't know, & they don't count toward the levels.
     </li>
     <li>
-      A variable-size struct, a message, a variant, a list or an array of variable-size elements, & the keys of a map
-      are each at most <code>u32::MAX</code> bytes.
+      Each of these is at most <code>u32::MAX</code> bytes: a variable-size struct, a message, a variant, a list or an array
+      of variable-size elements, & the keys of a map.
     </li>
-    <li>A <code>box</code> doesn't change the bytes.</li>
-    <li>The request & the response of a call of a service are each a packet.</li>
   </ul>
 
   <h2 id="packet">Packet</h2>
