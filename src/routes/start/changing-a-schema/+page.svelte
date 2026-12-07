@@ -122,4 +122,8 @@
       <tr><td>Change a struct</td><td>Fails</td><td>Can fail</td></tr>
     </tbody>
   </Table>
+  <p>
+    <code>packet breaking</code> compares two versions & reports the
+    <a href={resolve('/schema/compiler#breaking-changes')}>changes that break the data</a> of the old one.
+  </p>
 </Prose>
