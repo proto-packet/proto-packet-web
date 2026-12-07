@@ -9,7 +9,10 @@
   import users from './users.pps?highlight';
 </script>
 
-<Seo title="Compiler" description="The ProtoPacket compiler: its commands, & every error it reports, by its code." />
+<Seo
+  title="Compiler"
+  description="The ProtoPacket compiler: its commands, & every error, warning & breaking change it reports, by its code."
+/>
 
 <PageHeader title="Compiler">
   <p>The <code>packet</code> command, & the errors it reports.</p>
@@ -34,6 +37,29 @@
         </td>
       </tr>
       <tr>
+        <td><code>packet check &lt;source&gt;</code></td>
+        <td>Checks the project in the source folder & prints its warnings, without generating code.</td>
+      </tr>
+      <tr>
+        <td><code>packet breaking &lt;old&gt; &lt;new&gt;</code></td>
+        <td>
+          Checks the project in the new folder for changes that break the data of the project in the old folder. With
+          <code>--against &lt;ref&gt;</code> the old version is the folder at a git ref, like
+          <code>packet breaking --against master schema</code>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>packet fmt &lt;paths&gt;</code></td>
+        <td>
+          Formats the schema files & the schema files of the folders in place. With <code>--check</code> it only checks that
+          they are formatted.
+        </td>
+      </tr>
+      <tr>
+        <td><code>packet lsp</code></td>
+        <td>Runs the language server, which an editor starts to check, format & navigate schema files.</td>
+      </tr>
+      <tr>
         <td><code>packet validate &lt;file&gt;</code></td>
         <td>Validates a schema file & prints its semantic tree.</td>
       </tr>
@@ -46,6 +72,9 @@
   <ul>
     <li>
       With <code>--serde</code>, <code>compile</code> & <code>gen</code> also implement serde for the generated types.
+    </li>
+    <li>
+      With <code>--deny-warnings</code>, <code>compile</code>, <code>gen</code> & <code>check</code> fail on a warning.
     </li>
     <li>
       The <a href={resolve('/rust/code-generation')}>Code Generation</a> page has the files <code>compile</code> writes.
@@ -114,8 +143,11 @@
       <tr><td><code>P_UNEXPECTED_CASE_TYPE</code></td><td>An enum case has a type.</td></tr>
       <tr><td><code>P_MISSING_FIELD_TAG_NUMBER</code></td><td>A message field has no tag number.</td></tr>
       <tr><td><code>P_MISSING_CASE_TAG_NUMBER</code></td><td>An enum or a variant case has no tag number.</td></tr>
-      <tr><td><code>P_MISSING_CASE_TYPE</code></td><td>A variant case has no type.</td></tr>
       <tr><td><code>P_DUPLICATE_BOX</code></td><td>A field or a case is a <code>box</code> more than once.</td></tr>
+      <tr>
+        <td><code>P_DUPLICATE_DEPRECATED</code></td>
+        <td>A type, a field, a case or a call is <code>deprecated</code> more than once.</td>
+      </tr>
       <tr>
         <td><code>P_MISPLACED_BOX</code></td>
         <td>A <code>box</code> is inside a type, not in front of the type of a field or a case.</td>
@@ -247,6 +279,13 @@
         <td>Two cases make the same Rust function, like <code>FooBar</code> & <code>Foo_Bar</code>.</td>
       </tr>
       <tr>
+        <td><code>G_CALL_NAME_CONFLICT</code></td>
+        <td>
+          Two calls make the same Rust function, like a call renamed to <code>find</code> & a call named
+          <code>find</code>.
+        </td>
+      </tr>
+      <tr>
         <td><code>G_MOD_NAME_CONFLICT</code></td>
         <td>
           A type & a schema file make the same Rust module, like the type <code>B</code> of <code>a.pps</code> & the
@@ -319,4 +358,66 @@
       <tr><td><code>C_WRITE_FILE</code></td><td>A generated file can't be written.</td></tr>
     </tbody>
   </Table>
+
+  <h2 id="warnings">Warnings</h2>
+  <p>A warning is a problem that doesn't stop the code from being generated.</p>
+  <Table stack>
+    <thead>
+      <tr><th>Code</th><th>Cause</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>W_UNUSED_IMPORT</code></td><td>No type of the schema file uses an import.</td></tr>
+      <tr>
+        <td><code>W_DEPRECATED</code></td>
+        <td>
+          A field, a case or a call uses a <code>deprecated</code> type, unless it or its type is
+          <code>deprecated</code> too.
+        </td>
+      </tr>
+    </tbody>
+  </Table>
+
+  <h2 id="breaking-changes">Breaking Changes</h2>
+  <p>
+    A breaking change is a change that a reader of the old version reads wrong, which <code>packet breaking</code> finds.
+  </p>
+  <Table stack>
+    <thead>
+      <tr><th>Code</th><th>Cause</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>B_TYPE_REMOVED</code></td><td>A type is removed.</td></tr>
+      <tr>
+        <td><code>B_TYPE_KIND_CHANGED</code></td><td>
+          A type is a different kind of type, like a struct that is now a message.
+        </td>
+      </tr>
+      <tr><td><code>B_STRUCT_CHANGED</code></td><td>A struct has different fields, which changes its layout.</td></tr>
+      <tr>
+        <td><code>B_TAG_NOT_RESERVED</code></td><td>A message field is removed without reserving its tag number.</td>
+      </tr>
+      <tr>
+        <td><code>B_FIELD_TYPE_CHANGED</code></td><td>A message field has a different type for its tag number.</td>
+      </tr>
+      <tr><td><code>B_FIELD_RENAMED</code></td><td>A struct or a message field has a different name.</td></tr>
+      <tr><td><code>B_RESERVED_REMOVED</code></td><td>A reserved tag number or name isn't reserved anymore.</td></tr>
+      <tr><td><code>B_CASE_REMOVED</code></td><td>An enum or a variant case is removed.</td></tr>
+      <tr><td><code>B_CASE_TAG_CHANGED</code></td><td>An enum case has a different tag number.</td></tr>
+      <tr><td><code>B_CASE_RENAMED</code></td><td>An enum or a variant case has a different name.</td></tr>
+      <tr>
+        <td><code>B_CASE_TYPE_CHANGED</code></td>
+        <td>A variant case has a different type for its tag number, or gains or loses its value.</td>
+      </tr>
+      <tr><td><code>B_CALL_REMOVED</code></td><td>A call of a service is removed.</td></tr>
+      <tr><td><code>B_CALL_TYPE_CHANGED</code></td><td>A call has a different request or response type.</td></tr>
+    </tbody>
+  </Table>
+  <ul>
+    <li>
+      A renamed field or case only breaks JSON, YAML & the generated code, so <code>--ignore-renames</code> skips them.
+    </li>
+    <li>
+      The <a href={resolve('/start/changing-a-schema')}>Changing a Schema</a> page has the changes that keep the data.
+    </li>
+  </ul>
 </Prose>
