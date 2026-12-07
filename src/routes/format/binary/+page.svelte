@@ -17,7 +17,7 @@
 
 <Seo
   title="Binary Format"
-  description="The grammar of the bytes of a ProtoPacket packet: its scalars, enums, structs, messages, variants, arrays, lists, maps & optional values."
+  description="The grammar of the bytes of a ProtoPacket packet: its scalars, enums, structs, messages, variants, arrays, lists, sets, maps & optional values."
 />
 
 <PageHeader title="Binary Format">
@@ -84,8 +84,8 @@
       <code>optional</code>. An optional <code>bool</code> has its presence bit & then its value bit.
     </li>
     <li>
-      The variable-size fields are <code>string</code>, <code>bitset</code>, lists, maps, messages, variants, & the
-      structs, arrays & optional values that aren't fixed-size. An array of <code>bool</code> is a fixed-size field.
+      The variable-size fields are <code>string</code>, <code>bitset</code>, lists, sets, maps, messages, variants, &
+      the structs, arrays & optional values that aren't fixed-size. An array of <code>bool</code> is a fixed-size field.
     </li>
     <li>A struct that holds itself is variable-size, even through a <code>box</code>.</li>
   </ul>
@@ -108,6 +108,9 @@
 
   <h2 id="lists">Lists</h2>
   <CodeBlock code={lists} />
+  <ul>
+    <li>The elements of a set are strictly increasing in the order of their type.</li>
+  </ul>
 
   <h2 id="maps">Maps</h2>
   <CodeBlock code={maps} />
@@ -119,7 +122,7 @@
     <li>A number, a <code>char</code>, a <code>date</code> or a time is ordered by its value, & a NaN comes last.</li>
     <li>A <code>uuid</code> is ordered by its bytes.</li>
     <li>A <code>bitset</code> is ordered by the first bit that differs, then by its length.</li>
-    <li>A list or a map is ordered by its elements or entries, & a prefix comes first.</li>
+    <li>A list, a set or a map is ordered by its elements or entries, & a prefix comes first.</li>
     <li>An array is ordered by its elements.</li>
     <li>A struct is ordered by its fields, in declaration order.</li>
     <li>An enum is ordered by its tag number.</li>

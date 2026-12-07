@@ -21,6 +21,7 @@ millitime    = i64 ;         # milliseconds since 1970-01-01 00:00:00 UTC
 microtime    = i64 ;         # microseconds since then
 nanotime     = i64 ;         # nanoseconds since then
 duration     = i64 ;         # nanoseconds
+timeofday    = u64 ;         # nanoseconds since midnight, less than a day
 
 bool-bit     = 0 | 1 ;       # a bool of a struct, an array, a list or a map
 bool-byte    = 0x00 | 0x01 ; # a bool anywhere else

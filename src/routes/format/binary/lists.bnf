@@ -5,3 +5,5 @@ list(E)      = ε                                # no elements
              | n, (n - 1) * end, n * value(E) ; # E is variable-size or has no size
 
 n            = u32 ;                            # 1 or more
+
+set(E)       = list(E) ;                        # the elements are strictly increasing
