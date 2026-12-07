@@ -93,7 +93,7 @@
   <h2 id="messages">Messages</h2>
   <CodeBlock code={messages} />
   <ul>
-    <li>The tags are strictly increasing, & the fields are in the order of their tags.</li>
+    <li>The tags above 64 are strictly increasing, & the fields are in the order of their tags.</li>
     <li>A field of an optional type is absent, present with no value, or present with a value.</li>
   </ul>
 

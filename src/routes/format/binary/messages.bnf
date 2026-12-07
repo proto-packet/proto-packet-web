@@ -1,6 +1,9 @@
+# count is the number of tag bits that are 1, plus the high count, & is 1 or more
 message(M)   = ε             # no field is present
-             | count, count * tag, (count - 1) * end, count * field ;
+             | high-count, tag-bits, high-count * tag,
+               (count - 1) * end, count * field ;
 
-count        = u16 ;         # 1 or more
+high-count   = u16 ;         # the number of fields with a tag above 64
+tag-bits     = u64 ;         # bit n - 1 is 1 when the field with tag n is present, for tags 1 to 64
 field        = value(F)
              | { byte } ;    # a field the reader doesn't know, which it keeps as it is
