@@ -22,7 +22,7 @@ microtime    = i64 ;         # microseconds since then
 nanotime     = i64 ;         # nanoseconds since then
 duration     = i64 ;         # nanoseconds
 
-bool-bit     = 0 | 1 ;       # a bool of a struct, an array or the values of a map
+bool-bit     = 0 | 1 ;       # a bool of a struct, an array, a list or a map
 bool-byte    = 0x00 | 0x01 ; # a bool anywhere else
 last-bits    = byte ;        # the last byte of a bitset, 0x01 to 0xFF
 tag          = u16 ;         # a tag number, 1 to 65,535
