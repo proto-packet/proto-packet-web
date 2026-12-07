@@ -115,18 +115,25 @@
   <h2 id="maps">Maps</h2>
   <CodeBlock code={maps} />
   <ul>
-    <li>The keys are strictly increasing in the order of their type, & an absent value comes first.</li>
+    <li>The keys are strictly increasing in the order of their type.</li>
   </ul>
-  <p>The order of a type.</p>
+
+  <h2 id="order">Order</h2>
+  <p>The order of a type, which the elements of a set & the keys of a map are in.</p>
   <ul>
+    <li>A <code>bool</code> is ordered with <code>false</code> first.</li>
     <li>A number, a <code>char</code>, a <code>date</code> or a time is ordered by its value, & a NaN comes last.</li>
-    <li>A <code>uuid</code> is ordered by its bytes.</li>
+    <li>
+      A <code>string</code> or a <code>uuid</code> is ordered by its bytes, so a <code>string</code> is in the order of its
+      characters.
+    </li>
     <li>A <code>bitset</code> is ordered by the first bit that differs, then by its length.</li>
     <li>A list, a set or a map is ordered by its elements or entries, & a prefix comes first.</li>
     <li>An array is ordered by its elements.</li>
     <li>A struct is ordered by its fields, in declaration order.</li>
     <li>An enum is ordered by its tag number.</li>
     <li>A message or a variant is ordered by its bytes.</li>
+    <li>An absent optional value comes first.</li>
   </ul>
 
   <h2 id="optional-values">Optional Values</h2>
