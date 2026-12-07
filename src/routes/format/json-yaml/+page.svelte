@@ -53,13 +53,14 @@
       <tr><td><code>char</code>, <code>string</code></td><td><code>"text"</code></td></tr>
       <tr><td><code>uuid</code></td><td><code>"67e55044-10b1-426f-9247-bb680e5fe0c8"</code></td></tr>
       <tr><td><code>date</code></td><td><code>"2026-11-22"</code></td></tr>
+      <tr><td><code>timeofday</code></td><td><code>"09:30:00.25"</code></td></tr>
       <tr>
         <td><code>nanotime</code>, <code>microtime</code>, <code>millitime</code>, <code>duration</code></td>
         <td><code>"1700000000000"</code></td>
       </tr>
       <tr><td><code>[]u8</code>, <code>[N]u8</code></td><td><code>"AQID"</code> (base-64)</td></tr>
       <tr><td><code>bitset</code></td><td><code>[true, false]</code></td></tr>
-      <tr><td><code>[]T</code>, <code>[N]T</code></td><td><code>[1, 2]</code></td></tr>
+      <tr><td><code>[]T</code>, <code>[N]T</code>, <code>set&lt;T&gt;</code></td><td><code>[1, 2]</code></td></tr>
       <tr><td><code>map&lt;K, V&gt;</code></td><td><code>{'{"k": 1}'}</code></td></tr>
       <tr><td><code>option&lt;T&gt;</code></td><td><code>null</code> or the value</td></tr>
       <tr>
@@ -69,7 +70,13 @@
       <tr><td>enum</td><td><code>"Green"</code>, or <code>7</code> if unknown</td></tr>
       <tr><td>struct</td><td><code>{'{"x": 1, "y": 2}'}</code></td></tr>
       <tr><td>message</td><td><code>{'{"id": 1, "7": "AQID"}'}</code></td></tr>
-      <tr><td>variant</td><td><code>{'{"Circle": 5}'}</code>, or <code>{'{"7": "AQID"}'}</code> if unknown</td></tr>
+      <tr>
+        <td>variant</td>
+        <td>
+          <code>{'{"Circle": 5}'}</code>, <code>"Empty"</code> for a case without a value, or
+          <code>{'{"7": "AQID"}'}</code> if unknown
+        </td>
+      </tr>
     </tbody>
   </Table>
 
@@ -91,6 +98,7 @@
       <code>date</code>, a time or an enum is a list of <code>[key, value]</code> pairs.
     </li>
     <li>A <code>date</code> is an ISO 8601 calendar date. A year before 0 or after 9999 has a sign.</li>
+    <li>A <code>timeofday</code> is an ISO 8601 time, with a fraction of a second only when it isn't 0.</li>
     <li>A <code>box</code> doesn't change anything.</li>
   </ul>
 
