@@ -119,7 +119,11 @@
       Each field has a getter, a <code>set_</code> setter that gets the old value, & a <code>with_</code> function. A
       message's field is an <code>Option</code>.
     </li>
-    <li>A list field also has a <code>set_..._at</code> setter of one element.</li>
+    <li>
+      A list field also has a <code>set_..._at</code> setter of one element, a map field has
+      <code>set_..._entry</code> & <code>remove_..._entry</code>, & a set field has <code>add_..._element</code> &
+      <code>remove_..._element</code>.
+    </li>
     <li>A native message keeps the fields it doesn't know, & <code>unknown_fields</code> gets them.</li>
     <li>
       A native enum or variant has a case for each of its cases, & an <code>Unrecognized</code> case for a tag number it
@@ -127,7 +131,7 @@
     </li>
     <li>
       An enum is made from a tag number with <code>from_tag_number</code>. A variant has an <code>as_</code> getter for
-      each case, like <code>as_circle</code>.
+      each case with a value, like <code>as_circle</code>.
     </li>
     <li>
       Every form but ViewMut encodes. <code>encoded_len</code> gets the length, <code>encode_to_slice</code> writes to a
@@ -142,7 +146,10 @@
       A Ref, a Mut & a Buf check their bytes in <code>new</code>. A Ref also has <code>validate</code>, which only
       checks them.
     </li>
-    <li>A Ref's getter reads its field from the bytes. A list is a <code>ListRef</code>.</li>
+    <li>
+      A Ref's getter reads its field from the bytes. A list is a <code>ListRef</code>, a set a <code>SetRef</code> & a
+      map a <code>MapRef</code>.
+    </li>
     <li>A Buf is made from a native value with <code>TryFrom</code>.</li>
     <li>
       A Buf's setter can fail, since a variable-size field moves the bytes after it. In a message's Buf an absent value
@@ -152,6 +159,7 @@
       <code>encode_to_slice_unchecked</code>, <code>decode_unchecked</code> & <code>new_unchecked</code> are
       <code>unsafe</code>, & don't check.
     </li>
+    <li>A <code>deprecated</code> type, field, case or call is <code>#[deprecated]</code>, & so are its functions.</li>
   </ul>
 
   <h2 id="types">Types</h2>
@@ -172,16 +180,17 @@
       <tr><td><code>bitset</code></td><td><code>Bitset</code></td></tr>
       <tr>
         <td>
-          <code>date</code>, <code>millitime</code>, <code>microtime</code>, <code>nanotime</code>,
-          <code>duration</code>
+          <code>date</code>, <code>timeofday</code>, <code>millitime</code>, <code>microtime</code>,
+          <code>nanotime</code>, <code>duration</code>
         </td>
         <td>
-          <code>Date</code>, <code>Millitime</code>, <code>Microtime</code>, <code>Nanotime</code>,
-          <code>Duration</code>
+          <code>Date</code>, <code>TimeOfDay</code>, <code>Millitime</code>, <code>Microtime</code>,
+          <code>Nanotime</code>, <code>Duration</code>
         </td>
       </tr>
       <tr><td><code>[]T</code></td><td><code>Vec&lt;T&gt;</code></td></tr>
       <tr><td><code>[N]T</code></td><td><code>[T; N]</code></td></tr>
+      <tr><td><code>set&lt;T&gt;</code></td><td><code>BTreeSet&lt;T&gt;</code></td></tr>
       <tr><td><code>map&lt;K, V&gt;</code></td><td><code>BTreeMap&lt;K, V&gt;</code></td></tr>
       <tr><td><code>option&lt;T&gt;</code></td><td><code>Option&lt;T&gt;</code></td></tr>
       <tr>
@@ -204,7 +213,10 @@
       A keyword is a raw identifier, like <code>r#type</code>. <code>crate</code>, <code>self</code>,
       <code>Self</code> & <code>super</code> get a trailing <code>_</code>, like <code>self_</code>.
     </li>
-    <li>A getter named like a function of the forms gets a trailing <code>_</code>, like <code>new_</code>.</li>
+    <li>
+      A getter named like a function of the forms or of a trait, like <code>new</code> or <code>min</code>, gets a
+      trailing <code>_</code>, like <code>new_</code>.
+    </li>
     <li>A variant's getter is <code>as_</code> & the case in snake case, like <code>as_foo_bar</code>.</li>
     <li><code>config rust.name</code> renames a type, a field, a case or a call in Rust.</li>
   </ul>

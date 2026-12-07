@@ -31,15 +31,15 @@
       <tr>
         <td><code>types</code></td>
         <td>
-          <code>Float32</code>, <code>Float64</code>, <code>Date</code>, <code>Millitime</code>, <code>Microtime</code>,
-          <code>Nanotime</code>, <code>Duration</code>, <code>Bitset</code>, <code>Uuid</code> & the
-          <code>Enum</code> trait.
+          <code>Float32</code>, <code>Float64</code>, <code>Date</code>, <code>TimeOfDay</code>, <code>Millitime</code>,
+          <code>Microtime</code>, <code>Nanotime</code>, <code>Duration</code>, <code>Bitset</code>, <code>Uuid</code> &
+          the <code>Enum</code> trait.
         </td>
       </tr>
       <tr>
         <td><code>io</code></td>
         <td>
-          <code>encode_to_vec</code> & <code>decode</code>, the refs & views of lists, arrays, maps & bitsets, the
+          <code>encode_to_vec</code> & <code>decode</code>, the refs & views of lists, arrays, sets, maps & bitsets, the
           <code>Element</code> & <code>Source</code> traits, & the most levels a value nests.
         </td>
       </tr>
@@ -50,7 +50,11 @@
         </td>
       </tr>
       <tr><td><code>variant</code></td><td><code>VariantRef</code>, to read any variant by its bytes.</td></tr>
-      <tr><td><code>build</code></td><td><code>List</code> & <code>Map</code>, the lists & maps of builders.</td></tr>
+      <tr>
+        <td><code>build</code></td><td>
+          <code>List</code>, <code>Set</code> & <code>Map</code>, the collections of builders.
+        </td>
+      </tr>
       <tr>
         <td><code>serial</code></td><td>
           The <code>Serial</code> trait of the serde forms, with the <code>serde</code> feature.
@@ -82,6 +86,7 @@
     <li>
       A <code>Date</code> is the days since 1970-01-01, with no time zone, in the proleptic Gregorian calendar.
     </li>
+    <li>A <code>TimeOfDay</code> is the nanoseconds since midnight, less than a day, with no date & no time zone.</li>
     <li>
       A <code>Millitime</code>, a <code>Microtime</code> or a <code>Nanotime</code> is the time since 1970-01-01
       00:00:00 UTC, with no leap seconds. A <code>Duration</code> is nanoseconds.
@@ -89,8 +94,8 @@
     <li>A <code>Bitset</code> is ordered like a list of <code>bool</code> values.</li>
     <li>An enum keeps a tag number it has no case for, so every tag number is a case.</li>
     <li>
-      A <code>List</code> or a <code>Map</code> of a builder is written straight from its sources, so nothing is collected
-      first. A map's keys must already be in order.
+      A <code>List</code>, a <code>Set</code> or a <code>Map</code> of a builder is written straight from its sources, so
+      nothing is collected first. The elements of a set & the keys of a map must already be in order.
     </li>
   </ul>
 
