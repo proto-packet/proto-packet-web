@@ -137,12 +137,13 @@
   </ul>
 
   <h2 id="optional-values">Optional Values</h2>
-  <p>An optional value that isn't the field of a struct.</p>
+  <p>An optional value that isn't a field of a struct, whose fields have their own rules.</p>
   <CodeBlock code={optional} />
   <ul>
     <li>
-      <code>size(T)</code> is the size of a fixed-size <code>T</code>, & 0 when <code>T</code> is variable-size. So an absent
-      enum is 0x0000 & an absent variant is ε, which neither ever is.
+      An absent value fills the place of a fixed-size value, so the optional value stays fixed-size. (ex: each element
+      of a <code>[]option&lt;u32&gt;</code> is 5 bytes)
     </li>
+    <li>An enum or a variant needs no presence byte, since an absent one, 0x0000 or ε, is never a value.</li>
   </ul>
 </Prose>

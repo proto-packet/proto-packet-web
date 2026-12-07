@@ -1,4 +1,6 @@
 optional(T)  = 0x01, value(T)                   # present
-             | 0x00, size(T) * 0x00             # absent
-             | value(T) | size(T) * 0x00 ;      # T is an enum or a variant, which has no
-                                                # presence byte
+             | 0x00, absent(T)                  # absent
+             | value(T) | absent(T) ;           # T is an enum or a variant: no presence byte
+
+absent(T)    = size(T) * 0x00                   # T is fixed-size: zeros in its place
+             | ε ;                              # T is variable-size
