@@ -1,0 +1,16 @@
+// A label, with a deprecated field.
+message Label {
+
+    // The text.
+    text: string = 1;
+
+    // The old text. Use the text instead.
+    deprecated old_text: string = 2;
+}
+
+// A deprecated point. Use a point of two numbers instead.
+deprecated struct OldPoint {
+
+    // The x coordinate.
+    x: u8;
+}

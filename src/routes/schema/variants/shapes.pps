@@ -15,6 +15,9 @@ variant Shape {
 
     // A flag.
     Flag: bool = 4;
+
+    // No shape.
+    Empty = 5;
 }
 
 // A later version of the shape, with one more case.
@@ -32,6 +35,9 @@ variant ShapeTwo {
     // A flag.
     Flag: bool = 4;
 
+    // No shape.
+    Empty = 5;
+
     // A polygon with the lengths of its sides.
-    Polygon: []u32 = 5;
+    Polygon: []u32 = 6;
 }

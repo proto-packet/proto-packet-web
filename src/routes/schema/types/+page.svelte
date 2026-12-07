@@ -40,6 +40,10 @@
       <tr><td><code>bitset</code></td><td>A list of bits.</td></tr>
       <tr><td><code>date</code></td><td>A day, as the days since 1970-01-01.</td></tr>
       <tr>
+        <td><code>timeofday</code></td>
+        <td>A time of day with no date & no time zone, as the nanoseconds since midnight.</td>
+      </tr>
+      <tr>
         <td><code>millitime</code>, <code>microtime</code>, <code>nanotime</code></td>
         <td>A time, as the milliseconds, microseconds or nanoseconds since 1970-01-01 00:00:00 UTC.</td>
       </tr>
@@ -56,6 +60,7 @@
     <tbody>
       <tr><td><code>[N]T</code></td><td>Exactly <code>N</code> values of <code>T</code>.</td></tr>
       <tr><td><code>[]T</code></td><td>Any number of values of <code>T</code>.</td></tr>
+      <tr><td><code>set&lt;T&gt;</code></td><td>Any number of values of <code>T</code>, each at most once.</td></tr>
       <tr>
         <td><code>map&lt;K, V&gt;</code></td>
         <td>Keys of <code>K</code>, each with a value of <code>V</code>.</td>
@@ -65,7 +70,9 @@
   </Table>
   <ul>
     <li><code>N</code> is from 1 to <code>u32::MAX</code>, with no sign & no leading zero.</li>
-    <li>Any type can be a key. The keys are in order, & none is repeated.</li>
+    <li>
+      Any type can be a key or the type of a set. The keys & the values of a set are in order, & none is repeated.
+    </li>
     <li>A collection can hold a collection, like <code>[2][3]u8</code> or <code>option&lt;[]string&gt;</code>.</li>
   </ul>
 
@@ -85,7 +92,7 @@
     <li>A <code>box</code> goes once, in front of the type of a field or a case.</li>
     <li>A <code>box</code> holds a named type or an array, or an <code>option</code> of one.</li>
     <li>A <code>box</code> doesn't change the bytes.</li>
-    <li>A type that holds itself needs a <code>box</code>, unless it holds itself in a list or a map.</li>
+    <li>A type that holds itself needs a <code>box</code>, unless it holds itself in a list, a set or a map.</li>
     <li>
       A type that always holds itself, like a struct with a field of <code>box</code> itself, is an error, since a value of
       it never ends.

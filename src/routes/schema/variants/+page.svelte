@@ -26,6 +26,7 @@
       is used once.
     </li>
     <li>A case can be of any type, like an <code>option</code> or a <code>box</code>.</li>
+    <li>A case without a type, like <code>Empty</code>, has no value.</li>
     <li>A variant is the tag number of its case, then the case's value.</li>
     <li>A reader keeps a case it doesn't know, & writes it back.</li>
     <li>An optional variant with no value is no bytes, which no case is, so it takes no presence bit.</li>

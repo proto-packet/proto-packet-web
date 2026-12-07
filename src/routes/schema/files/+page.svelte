@@ -6,6 +6,7 @@
   import Prose from '#lib/page/Prose.svelte';
   import Seo from '#lib/page/Seo.svelte';
   import imports from './imports.pps?highlight';
+  import labels from './labels.pps?highlight';
   import renames from './renames.pps?highlight';
   import users from './users.pps?highlight';
 </script>
@@ -92,5 +93,17 @@
     <li>The reserved statements of a type go before its members.</li>
     <li>A struct can't reserve anything, since its fields are found by their place.</li>
     <li>A service only reserves names, since its calls have no tag numbers.</li>
+  </ul>
+
+  <h2 id="deprecated">Deprecated</h2>
+  <p>A <code>deprecated</code> type, field, case or call is one that shouldn't be used anymore.</p>
+  <CodeBlock code={labels} title="labels.pps" />
+  <ul>
+    <li><code>deprecated</code> goes in front of a type or a member, & doesn't change the bytes.</li>
+    <li>The generated code marks it <code>#[deprecated]</code>.</li>
+    <li>
+      A field, a case or a call that uses a deprecated type gets a
+      <a href={resolve('/schema/compiler')}>warning</a>, unless it or its type is deprecated too.
+    </li>
   </ul>
 </Prose>
