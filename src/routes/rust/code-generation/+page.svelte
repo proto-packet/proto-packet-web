@@ -28,7 +28,8 @@
     </li>
     <li><code>packet gen &lt;file&gt;</code> generates the Rust code of a schema file & prints its files.</li>
     <li>
-      With <code>--serde</code>, <code>compile</code> & <code>gen</code> also implement serde for the generated types.
+      With <code>--serde</code>, <code>compile</code> and <code>gen</code> also implement serde for the generated types.
+      With <code>--serde-feature &lt;feature&gt;</code>, those impls are gated behind a Cargo feature.
     </li>
     <li>The <a href={resolve('/schema/compiler')}>Compiler</a> page has every command & error.</li>
   </ul>
@@ -174,7 +175,19 @@
         </td>
         <td>The same</td>
       </tr>
-      <tr><td><code>f32</code>, <code>f64</code></td><td><code>Float32</code>, <code>Float64</code></td></tr>
+      <tr>
+        <td><code>f16</code>, <code>f32</code>, <code>f64</code>, <code>f128</code></td>
+        <td><code>Float16</code>, <code>Float32</code>, <code>Float64</code>, <code>Float128</code></td>
+      </tr>
+      <tr>
+        <td><code>fixed&lt;P, S&gt;</code></td>
+        <td><code>Fixed64&lt;P, S&gt;</code> up to 18 digits, and <code>Fixed128&lt;P, S&gt;</code> past 18</td>
+      </tr>
+      <tr>
+        <td><code>p8</code>, <code>p16</code>, <code>p32</code></td>
+        <td><code>Probability8</code>, <code>Probability16</code>, <code>Probability32</code></td>
+      </tr>
+      <tr><td><code>bigint</code></td><td><code>BigInt</code>, borrowed as <code>BigIntRef</code></td></tr>
       <tr><td><code>string</code></td><td><code>String</code></td></tr>
       <tr><td><code>uuid</code></td><td><code>Uuid</code></td></tr>
       <tr><td><code>bitset</code></td><td><code>Bitset</code></td></tr>
@@ -260,17 +273,23 @@
   <h2 id="services">Services</h2>
   <ul>
     <li>
-      A service is a trait with an <code>async</code> function for each call. <code>Orders</code> has
-      <code>place</code>, which takes an <code>Order</code> & gets a <code>Result</code> of a <code>u64</code> or a
-      <code>ServiceError</code>.
+      A service is a trait with a <code>Context</code> type and an <code>async</code> function for each call.
+      <code>Orders</code> has <code>place</code>, which takes a <code>&amp;Self::Context</code> and an
+      <code>Order</code>, and returns a <code>Result</code> of a <code>u64</code> or a <code>ServiceError</code>.
     </li>
     <li>
       Its wrapper, <code>OrdersService&lt;S&gt;</code>, holds an implementation of the trait. It implements the
-      runtime's
-      <code>Service</code>, for a transport to call.
+      runtime's <code>Service</code>, for a transport or router to call.
     </li>
-    <li>The name of a service is its mod path & its type name, like <code>shop.orders.Orders</code>.</li>
-    <li>Code generated with <code>--serde</code> also takes its requests & gives its responses in JSON.</li>
+    <li>
+      A service with calls also generates a client, <code>OrdersClient&lt;T&gt;</code>, which sends each call through a
+      runtime <code>Transport</code> and returns a <code>Result</code> with <code>ClientError</code>.
+    </li>
+    <li>The name of a service is its mod path and its type name, like <code>shop.orders.Orders</code>.</li>
+    <li>
+      Code generated with <code>--serde</code> also supports JSON requests and responses when the runtime's
+      <code>json</code> feature is enabled.
+    </li>
   </ul>
   <p>The <a href={resolve('/rust/runtime')}>Runtime</a> page serves a service.</p>
 </Prose>

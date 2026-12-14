@@ -31,16 +31,19 @@
       <tr>
         <td><code>types</code></td>
         <td>
-          <code>Float32</code>, <code>Float64</code>, <code>Date</code>, <code>TimeOfDay</code>, <code>Millitime</code>,
-          <code>Microtime</code>, <code>Nanotime</code>, <code>Duration</code>, <code>Bitset</code>, <code>Uuid</code> &
-          the <code>Enum</code> trait.
+          <code>Float16</code>, <code>Float32</code>, <code>Float64</code>, <code>Float128</code>,
+          <code>Fixed64</code>, <code>Fixed128</code>, <code>Probability8</code>–<code>Probability32</code>,
+          <code>BigInt</code>, <code>Date</code>, <code>TimeOfDay</code>, <code>Millitime</code>,
+          <code>Microtime</code>, <code>Nanotime</code>, <code>Duration</code>, <code>Bitset</code>, <code>Uuid</code>
+          and the <code>Enum</code> trait.
         </td>
       </tr>
       <tr>
         <td><code>io</code></td>
         <td>
-          <code>encode_to_vec</code> & <code>decode</code>, the refs & views of lists, arrays, sets, maps & bitsets, the
-          <code>Element</code> & <code>Source</code> traits, & the most levels a value nests.
+          <code>encode_to_vec</code> and <code>decode</code>, the refs and views of lists, arrays, sets, maps, bitsets
+          and <code>BigIntRef</code>, the <code>Element</code> and <code>Source</code> traits, and the most levels a value
+          nests.
         </td>
       </tr>
       <tr>
@@ -63,9 +66,10 @@
       <tr>
         <td><code>service</code></td>
         <td>
-          <code>Service</code>, <code>Format</code>, <code>ServiceError</code> & <code>ServiceErrorReason</code>, &
-          <code>router</code>
-          with the <code>axum</code> feature.
+          <code>Service</code>, <code>Format</code>, <code>ServiceError</code>, <code>ServiceErrorReason</code>,
+          <code>Transport</code>, <code>LocalTransport</code>, <code>ClientError</code>, <code>router</code>,
+          <code>authorized_router</code> and <code>Authorize</code> (with <code>axum</code>), and
+          <code>HttpTransport</code> (with <code>reqwest</code>).
         </td>
       </tr>
     </tbody>
@@ -79,9 +83,22 @@
   <h2 id="types">Types</h2>
   <ul>
     <li>
-      A <code>Float32</code> or a <code>Float64</code> has one <code>NaN</code> & no <code>-0.0</code>, since it
-      normalizes them. It's <code>Eq</code> & <code>Hash</code> by its bits, & <code>Ord</code> by number with the
-      <code>NaN</code> last.
+      <code>Float16</code>, <code>Float32</code>, <code>Float64</code> and <code>Float128</code> each have one
+      <code>NaN</code> and no <code>-0.0</code>, since they normalize them. They are <code>Eq</code> and
+      <code>Hash</code> by their bits, and <code>Ord</code> by number with <code>NaN</code> last.
+    </li>
+    <li>
+      <code>Fixed64&lt;P, S&gt;</code> and <code>Fixed128&lt;P, S&gt;</code> store scaled integers with up to
+      <code>P</code> digits, ordered by value, and convert to and from decimal text.
+    </li>
+    <li>
+      <code>Probability8</code>, <code>Probability16</code> and <code>Probability32</code> represent
+      <code>n / MAX</code>
+      from 0 to 1, clamping conversions from <code>f64</code> to that range.
+    </li>
+    <li>
+      <code>BigInt</code> stores its minimal little-endian two's complement bytes directly, and borrows as
+      <code>BigIntRef</code>.
     </li>
     <li>
       A <code>Date</code> is the days since 1970-01-01, with no time zone, in the proleptic Gregorian calendar.
@@ -106,20 +123,36 @@
     </thead>
     <tbody>
       <tr>
-        <td><code>serde</code></td>
+        <td><code>std</code></td>
         <td>
-          The <code>serial</code> module & serde for the runtime's types, which code generated with <code>--serde</code> needs.
+          The standard library, on by default. Disable default features for <code>no_std</code> with <code>alloc</code>.
         </td>
       </tr>
-      <tr><td><code>json</code></td><td><code>serde</code>, & JSON requests & responses for services.</td></tr>
       <tr>
-        <td><code>axum</code></td><td>
-          <code>service::router</code>, & <code>ServiceError</code> as an axum response.
+        <td><code>serde</code></td>
+        <td>
+          <code>std</code>, the <code>serial</code> module, and serde for the runtime's types, which code generated with
+          <code>--serde</code> needs.
         </td>
+      </tr>
+      <tr>
+        <td><code>json</code></td>
+        <td><code>serde</code>, and JSON requests and responses for services, with floats read exactly.</td>
+      </tr>
+      <tr>
+        <td><code>axum</code></td>
+        <td>
+          <code>std</code>, <code>service::router</code>, <code>service::authorized_router</code>,
+          <code>service::Authorize</code>, and <code>ServiceError</code> as an axum response.
+        </td>
+      </tr>
+      <tr>
+        <td><code>reqwest</code></td>
+        <td><code>std</code>, and <code>service::HttpTransport</code>, which calls services over HTTP.</td>
       </tr>
     </tbody>
   </Table>
-  <p>No feature is on by default.</p>
+  <p>Only <code>std</code> is on by default.</p>
 
   <h2 id="services">Services</h2>
   <p>
@@ -145,6 +178,14 @@
     <li>A format that isn't supported is a 415.</li>
     <li>A call that doesn't exist is a 404, & a method other than <code>POST</code> is a 405.</li>
     <li>An error is its HTTP status, with its reason phrase & its message as the body.</li>
+    <li>
+      Use <code>authorized_router</code> with an <code>Authorize</code> implementation to authenticate requests and pass a
+      context value to each call before the request body is decoded.
+    </li>
+    <li>
+      Generated clients call a service in-process with <code>LocalTransport</code> or over HTTP with
+      <code>HttpTransport</code> (requiring the <code>reqwest</code> feature), in either binary or JSON format.
+    </li>
     <li>The body limit is axum's default, so a <code>DefaultBodyLimit</code> layer allows larger calls.</li>
   </ul>
   <CodeBlock code={call} />

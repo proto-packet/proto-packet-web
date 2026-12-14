@@ -6,7 +6,9 @@ use std::sync::Arc;
 struct Shop;
 
 impl Orders for Shop {
-    async fn place(&self, request: Order) -> Result<u64, ServiceError> {
+    type Context = ();
+
+    async fn place(&self, _context: &(), request: Order) -> Result<u64, ServiceError> {
         Ok(request.id().unwrap_or_default())
     }
 }
