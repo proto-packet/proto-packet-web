@@ -33,7 +33,22 @@
         <td><code>i8</code>, <code>i16</code>, <code>i32</code>, <code>i64</code>, <code>i128</code></td>
         <td>A signed integer of 8 to 128 bits.</td>
       </tr>
-      <tr><td><code>f32</code>, <code>f64</code></td><td>An IEEE 754 float, with one NaN & no -0.0.</td></tr>
+      <tr>
+        <td><code>f16</code>, <code>f32</code>, <code>f64</code>, <code>f128</code></td>
+        <td>An IEEE 754 float, with one NaN and no -0.0.</td>
+      </tr>
+      <tr>
+        <td><code>fixed&lt;P, S&gt;</code></td>
+        <td>
+          A fixed-point decimal of <code>P</code> digits (1 to 38) with <code>S</code> digits (0 to <code>P</code>)
+          after the point.
+        </td>
+      </tr>
+      <tr>
+        <td><code>p8</code>, <code>p16</code>, <code>p32</code></td>
+        <td>A probability from 0 to 1, stored as <code>n / MAX</code>.</td>
+      </tr>
+      <tr><td><code>bigint</code></td><td>A signed integer of any size.</td></tr>
       <tr><td><code>char</code></td><td>A Unicode scalar value.</td></tr>
       <tr><td><code>string</code></td><td>UTF-8 text.</td></tr>
       <tr><td><code>uuid</code></td><td>A UUID.</td></tr>

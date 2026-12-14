@@ -82,7 +82,11 @@
       A config value is <code>true</code>, <code>false</code> or a string. A string only escapes <code>\"</code> &
       <code>\\</code>.
     </li>
-    <li>A config that no generator reads is an error. The one config is <code>rust.name</code>.</li>
+    <li>
+      A config that no generator reads is an error. Each language generator supports <code>&lt;lang&gt;.name</code> to
+      rename a type, a field, a case or a call. (ex: <code>rust.name</code>, <code>java.name</code>,
+      <code>typescript.name</code>)
+    </li>
   </ul>
 
   <h2 id="reserved">Reserved</h2>
@@ -100,7 +104,10 @@
   <CodeBlock code={labels} title="labels.pps" />
   <ul>
     <li><code>deprecated</code> goes in front of a type or a member, & doesn't change the bytes.</li>
-    <li>The generated code marks it <code>#[deprecated]</code>.</li>
+    <li>
+      The generated code marks it as deprecated in the target language. (ex: <code>#[deprecated]</code> in Rust,
+      <code>@Deprecated</code> in Java, <code>[[deprecated]]</code> in C++)
+    </li>
     <li>
       A field, a case or a call that uses a deprecated type gets a
       <a href={resolve('/schema/compiler')}>warning</a>, unless it or its type is deprecated too.

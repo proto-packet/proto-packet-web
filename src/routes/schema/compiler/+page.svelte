@@ -27,13 +27,13 @@
     <tbody>
       <tr>
         <td><code>packet compile &lt;source&gt; &lt;target&gt;</code></td>
-        <td>Compiles the project in the source folder to Rust code in the target folder.</td>
+        <td>Compiles the project in the source folder to code in the target folder.</td>
       </tr>
       <tr>
         <td><code>packet gen &lt;file&gt;</code></td>
         <td>
-          Generates the Rust code of a schema file & prints its files. With <code>--root &lt;folder&gt;</code> the file is
-          in the project of the folder, & without it the file is a project of its own.
+          Generates the code of a schema file and prints its files. With <code>--root &lt;folder&gt;</code> the file is in
+          the project of the folder, and without it the file is a project of its own.
         </td>
       </tr>
       <tr>
@@ -71,13 +71,30 @@
   </Table>
   <ul>
     <li>
-      With <code>--serde</code>, <code>compile</code> & <code>gen</code> also implement serde for the generated types.
+      With <code>--lang &lt;language&gt;</code>, <code>compile</code>, <code>gen</code> and <code>check</code> target
+      <code>c</code>, <code>cpp</code>, <code>csharp</code>, <code>go</code>, <code>java</code>,
+      <code>javascript</code>, <code>kotlin</code>, <code>python</code>, <code>rust</code> (default) or
+      <code>typescript</code>.
     </li>
     <li>
-      With <code>--deny-warnings</code>, <code>compile</code>, <code>gen</code> & <code>check</code> fail on a warning.
+      With <code>--package &lt;name&gt;</code>, they set the root package in Java and Kotlin, the root namespace in C#
+      and C++, the name prefix in C, and the import path of the target folder in Go (which requires it).
     </li>
     <li>
-      The <a href={resolve('/rust/code-generation')}>Code Generation</a> page has the files <code>compile</code> writes.
+      With <code>--serde</code>, <code>compile</code>, <code>gen</code> and <code>check</code> also implement serde for
+      generated Rust types. With <code>--serde-feature &lt;feature&gt;</code>, those impls are gated behind a Cargo
+      feature.
+    </li>
+    <li>
+      With <code>--deny-warnings</code>, <code>compile</code>, <code>gen</code> and <code>check</code> fail on a warning.
+    </li>
+    <li>
+      The repository includes VS Code and JetBrains plugins that start <code>packet lsp</code> automatically for
+      <code>.pps</code> files.
+    </li>
+    <li>
+      The <a href={resolve('/rust/code-generation')}>Code Generation</a> page has the files <code>compile</code> writes for
+      Rust.
     </li>
     <li>Cargo installs the compiler, as in the <a href={resolve('/start/quick-start')}>Quick Start</a>.</li>
   </ul>
@@ -119,6 +136,11 @@
       <tr><td><code>P_EXPECTED_TYPE_TAG</code></td><td>Expected a type.</td></tr>
       <tr><td><code>P_EXPECTED_TAG_NUMBER</code></td><td>Expected a tag number.</td></tr>
       <tr><td><code>P_EXPECTED_NAME</code></td><td>Expected a name, like the name of an import.</td></tr>
+      <tr>
+        <td><code>P_EXPECTED_NUMBER</code></td><td>
+          Expected a number, like the scale of a <code>fixed&lt;P, S&gt;</code>.
+        </td>
+      </tr>
       <tr><td><code>P_EXPECTED_OPEN_BRACE</code></td><td>Expected a <code>&lbrace;</code>.</td></tr>
       <tr><td><code>P_EXPECTED_CLOSE_BRACE</code></td><td>Expected a <code>&rbrace;</code>.</td></tr>
       <tr><td><code>P_EXPECTED_CLOSE_BRACKET</code></td><td>Expected a <code>]</code>.</td></tr>
@@ -159,6 +181,7 @@
         <td><code>P_MISPLACED_RESERVED</code></td><td>A reserved statement of a type is after one of its members.</td>
       </tr>
       <tr><td><code>P_IMPORT_AFTER_TYPE_DECLARATION</code></td><td>An import is after a type declaration.</td></tr>
+      <tr><td><code>P_TYPE_TAG_TOO_DEEP</code></td><td>A type is nested deeper than the parser allows.</td></tr>
     </tbody>
   </Table>
 
@@ -187,6 +210,12 @@
         </td>
       </tr>
       <tr>
+        <td><code>V_INVALID_FIXED</code></td>
+        <td>
+          A <code>fixed&lt;P, S&gt;</code> has precision outside 1 to 38, scale greater than precision, or a leading zero.
+        </td>
+      </tr>
+      <tr>
         <td><code>V_INVALID_TAG_NUMBER</code></td>
         <td>A tag number isn't from 1 to 65,535, or has a sign or a leading zero, like <code>01</code>.</td>
       </tr>
@@ -196,7 +225,7 @@
       </tr>
       <tr>
         <td><code>V_UNKNOWN_CONFIG</code></td>
-        <td>No generator reads the config, like <code>java.name</code>.</td>
+        <td>No generator reads the config, like <code>unknown.name</code>.</td>
       </tr>
       <tr>
         <td><code>V_INVALID_CONFIG_VALUE</code></td>
@@ -257,7 +286,7 @@
   <p>The <a href={resolve('/schema/types')}>Types</a> page has the rules of a <code>box</code>.</p>
 
   <h2 id="generate-errors">Generate Errors</h2>
-  <p>A generate error is a name that doesn't work in Rust.</p>
+  <p>A generate error is a name, import loop or struct layout that doesn't work in the target language.</p>
   <Table stack>
     <thead>
       <tr><th>Code</th><th>Cause</th></tr>
@@ -266,57 +295,72 @@
       <tr>
         <td><code>G_TYPE_NAME_CONFLICT</code></td>
         <td>
-          Two types make the same Rust name, like <code>FooBar</code> & <code>Foo_Bar</code>, or a type named
-          <code>NodeRef</code> & the Ref form of <code>Node</code>.
+          Two types make the same generated name, like <code>FooBar</code> and <code>Foo_Bar</code>, or a type named
+          <code>NodeRef</code> and the Ref form of <code>Node</code>.
         </td>
       </tr>
       <tr>
         <td><code>G_FIELD_NAME_CONFLICT</code></td>
-        <td>Two fields make the same Rust function, like <code>name</code> & <code>set_name</code>.</td>
+        <td>Two fields make the same generated member, like <code>name</code> and <code>set_name</code>.</td>
       </tr>
       <tr>
         <td><code>G_CASE_NAME_CONFLICT</code></td>
-        <td>Two cases make the same Rust function, like <code>FooBar</code> & <code>Foo_Bar</code>.</td>
+        <td>Two cases make the same generated member, like <code>FooBar</code> and <code>Foo_Bar</code>.</td>
       </tr>
       <tr>
         <td><code>G_CALL_NAME_CONFLICT</code></td>
         <td>
-          Two calls make the same Rust function, like a call renamed to <code>find</code> & a call named
+          Two calls make the same generated function, like a call renamed to <code>find</code> and a call named
           <code>find</code>.
         </td>
       </tr>
       <tr>
         <td><code>G_MOD_NAME_CONFLICT</code></td>
         <td>
-          A type & a schema file make the same Rust module, like the type <code>B</code> of <code>a.pps</code> & the
-          file
-          <code>a/b.pps</code>.
+          A type and a schema file make the same generated module, like the type <code>B</code> of <code>a.pps</code>
+          and the file <code>a/b.pps</code>.
         </td>
+      </tr>
+      <tr>
+        <td><code>G_MOD_PATH_CONFLICT</code></td>
+        <td>Two schema files make module paths that differ only in ASCII case.</td>
+      </tr>
+      <tr>
+        <td><code>G_IMPORT_LOOP</code></td>
+        <td>Schema files import each other's types in a loop, which the target language can't import. (ex: Go)</td>
       </tr>
       <tr>
         <td><code>G_RESERVED_TYPE_NAME</code></td>
         <td>
-          A type's name is reserved in Rust, like <code>Option</code>, <code>Result</code>, <code>Vec</code>,
-          <code>String</code> or <code>Box</code>.
+          A type's name is reserved in the target language, like <code>Option</code>, <code>Result</code>,
+          <code>Vec</code>, <code>String</code> or <code>Box</code> in Rust.
         </td>
       </tr>
       <tr>
         <td><code>G_RESERVED_CASE_NAME</code></td><td>
-          A case's name is reserved in Rust, like <code>Unrecognized</code>.
+          A case's name is reserved in the target language, like <code>Unrecognized</code> in Rust.
         </td>
       </tr>
       <tr>
         <td><code>G_RESERVED_MOD_NAME</code></td>
-        <td>A schema file's name is reserved in Rust, like <code>lib</code> or <code>bin</code> at the root.</td>
+        <td>
+          A schema file's name is reserved in the target language, like <code>lib</code> or <code>bin</code> at the root in
+          Rust.
+        </td>
       </tr>
       <tr>
         <td><code>G_UNKNOWN_CONFIG</code></td><td>
-          The Rust generator doesn't read the config, like <code>rust.unknown</code>.
+          The target language's generator doesn't read the config, like <code>rust.unknown</code>.
         </td>
       </tr>
       <tr>
         <td><code>G_INVALID_CONFIG</code></td>
-        <td>A config of the Rust generator has a bad value, like a <code>rust.name</code> that isn't a type name.</td>
+        <td>A config of the generator has a bad value, like a <code>rust.name</code> that isn't a type name.</td>
+      </tr>
+      <tr><td><code>G_STRUCT_TOO_LARGE</code></td><td>A struct is more than 4,294,967,295 bytes.</td></tr>
+      <tr>
+        <td><code>G_STRUCT_TOO_DEEP</code></td>
+        <td>A field of a struct can be more than 64 levels deep, which is too deep to set in place.</td>
       </tr>
     </tbody>
   </Table>
@@ -348,6 +392,7 @@
         <td><code>C_STRUCT_TOO_DEEP</code></td>
         <td>A field of a struct can be more than 64 levels deep, which is too deep to set in place.</td>
       </tr>
+      <tr><td><code>C_ARRAY_TOO_LARGE</code></td><td>An array's encoded size exceeds 4,294,967,295 bytes.</td></tr>
       <tr><td><code>C_SOURCE_IN_TARGET</code></td><td>The source folder is in the target folder.</td></tr>
       <tr>
         <td><code>C_TARGET_NOT_GENERATED</code></td><td>The target folder has a file the compiler didn't write.</td>
@@ -398,6 +443,9 @@
       </tr>
       <tr>
         <td><code>B_FIELD_TYPE_CHANGED</code></td><td>A message field has a different type for its tag number.</td>
+      </tr>
+      <tr>
+        <td><code>B_FIELD_TAG_CHANGED</code></td><td>A message field has a different tag number for its name.</td>
       </tr>
       <tr><td><code>B_FIELD_RENAMED</code></td><td>A struct or a message field has a different name.</td></tr>
       <tr><td><code>B_RESERVED_REMOVED</code></td><td>A reserved tag number or name isn't reserved anymore.</td></tr>
