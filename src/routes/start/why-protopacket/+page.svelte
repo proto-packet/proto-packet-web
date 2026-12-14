@@ -139,7 +139,8 @@
       <tbody>
         <tr><td>8 & 16-bit integers</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
         <tr><td>128-bit integers</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-        <tr><td>UUIDs, dates & times</td><td>Yes</td><td>Times, as messages</td><td>No</td><td>No</td></tr>
+        <tr><td>Decimals, bigints and f16/f128</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>UUIDs, dates and times</td><td>Yes</td><td>Times, as messages</td><td>No</td><td>No</td></tr>
         <tr><td>Fixed-size arrays</td><td>Yes</td><td>No</td><td>In structs</td><td>No</td></tr>
         <tr><td>Lists of lists</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td></tr>
         <tr><td>Sets</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
@@ -355,7 +356,10 @@
   <h2 id="ease-of-use">Ease of Use</h2>
   <ul>
     <li>The compiler is one command, & its errors name the rule they break.</li>
-    <li>It formats schema files, & its language server checks, formats & navigates them in an editor.</li>
+    <li>
+      It formats schema files, and its language server checks, formats and navigates them in VS Code, JetBrains IDEs and
+      other editors.
+    </li>
     <li>The generated code has a type to build a value, & a type to read one in place.</li>
     <li>The same types read & write <a href={resolve('/format/json-yaml')}>JSON & YAML</a>.</li>
   </ul>
@@ -369,8 +373,11 @@
 
   <h2 id="maturity">Maturity</h2>
   <ul>
-    <li>ProtoPacket is new. Rust is its one language so far.</li>
-    <li>Protocol Buffers & JSON work in nearly every language today.</li>
-    <li>Arrow & Parquet store many rows by column, for analytics. ProtoPacket stores one value at a time.</li>
+    <li>
+      ProtoPacket is new. The compiler generates code for C, C++, C#, Go, Java, JavaScript, Kotlin, Python, Rust and
+      TypeScript, and the Rust runtime is published on crates.io so far.
+    </li>
+    <li>Protocol Buffers and JSON have mature ecosystems in nearly every language today.</li>
+    <li>Arrow and Parquet store many rows by column, for analytics. ProtoPacket stores one value at a time.</li>
   </ul>
 </Prose>

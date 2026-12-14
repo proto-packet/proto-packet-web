@@ -34,8 +34,9 @@
 
   <h2 id="code">Code</h2>
   <p>
-    The compiler writes the Rust code of a schema project to a folder of its own. Here it's the <code>src</code> folder
-    of a library crate. The generated code depends on the <code>proto-packet</code> crate of the same version as the compiler.
+    The compiler writes the code of a schema project to a folder of its own. Here it writes Rust into the
+    <code>src</code> folder of a library crate, and <code>--lang</code> targets C, C++, C#, Go, Java, JavaScript, Kotlin,
+    Python or TypeScript. The generated code depends on the runtime of the same version as the compiler.
   </p>
   <CodeBlock code={model} />
   <p>

@@ -154,10 +154,11 @@
   <h2 id="only-in-protocol-buffers">Only in Protocol Buffers</h2>
   <ul>
     <li>Calls that stream.</li>
-    <li><code>google.protobuf.Any</code>, <code>Struct</code>, <code>Value</code> & <code>FieldMask</code>.</li>
-    <li>Custom options & <code>json_name</code>. The one config is <code>rust.name</code>.</li>
+    <li><code>google.protobuf.Any</code>, <code>Struct</code>, <code>Value</code> and <code>FieldMask</code>.</li>
+    <li>
+      Custom options and <code>json_name</code>. ProtoPacket supports per-language <code>&lt;lang&gt;.name</code> configs.
+    </li>
     <li>Types declared in a message.</li>
-    <li>Code for languages other than Rust.</li>
   </ul>
 
   <h2 id="only-in-protopacket">Only in ProtoPacket</h2>
@@ -165,9 +166,11 @@
     <li><a href={resolve('/schema/structs')}>Structs</a>, whose fields are found by their place.</li>
     <li>
       <code>u8</code>, <code>u16</code>, <code>i8</code>, <code>i16</code>, <code>u128</code>, <code>i128</code>,
-      <code>char</code>, <code>uuid</code>, <code>date</code> & <code>bitset</code>.
+      <code>f16</code>, <code>f128</code>, <code>fixed&lt;P, S&gt;</code>, <code>p8</code>–<code>p32</code>,
+      <code>bigint</code>, <code>char</code>, <code>uuid</code>, <code>date</code>, <code>timeofday</code> and
+      <code>bitset</code>.
     </li>
-    <li>Fixed-size arrays, like <code>[4]u8</code>.</li>
+    <li>Fixed-size arrays, like <code>[4]u8</code>, and ordered <code>set&lt;T&gt;</code> collections.</li>
     <li>Lists of lists, & lists & maps as cases.</li>
     <li>Map keys of any type, like a float or a struct.</li>
     <li><code>option</code> anywhere, & an <code>option</code> of an <code>option</code>.</li>
