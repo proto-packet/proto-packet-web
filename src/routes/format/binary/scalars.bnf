@@ -5,8 +5,16 @@ u32  | i32   = 4 * byte ;
 u64  | i64   = 8 * byte ;
 u128 | i128  = 16 * byte ;
 
-f32          = 4 * byte ;    # IEEE 754, NaN is only 7FC00000, & there is no -0.0
-f64          = 8 * byte ;    # IEEE 754, NaN is only 7FF8000000000000, & there is no -0.0
+f16          = 2 * byte ;    # IEEE 754, NaN is only 7E00, and there is no -0.0
+f32          = 4 * byte ;    # IEEE 754, NaN is only 7FC00000, and there is no -0.0
+f64          = 8 * byte ;    # IEEE 754, NaN is only 7FF8000000000000, and there is no -0.0
+f128         = 16 * byte ;   # IEEE 754, NaN is only 7FFF8000000000000000000000000000, and there is no -0.0
+
+fixed(P, S)  = i64 | i128 ;  # i64 for P <= 18, i128 for P > 18, scaled by 10^S, -(10^P - 1) to 10^P - 1
+p8           = u8 ;          # probability, n / 255
+p16          = u16 ;         # probability, n / 65535
+p32          = u32 ;         # probability, n / 4294967295
+bigint       = { byte } ;    # fewest little-endian two's complement bytes, 0 is empty
 
 char         = u32 ;         # 0x0 to 0xD7FF, or 0xE000 to 0x10FFFF
 uuid         = 16 * byte ;   # big-endian, the bytes of RFC 9562

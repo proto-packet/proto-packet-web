@@ -43,13 +43,19 @@
       <tr><td><code>bool</code></td><td><code>true</code></td></tr>
       <tr><td><code>u8</code>–<code>u32</code>, <code>i8</code>–<code>i32</code></td><td><code>1</code></td></tr>
       <tr>
-        <td><code>u64</code>, <code>u128</code>, <code>i64</code>, <code>i128</code></td>
+        <td><code>u64</code>, <code>u128</code>, <code>i64</code>, <code>i128</code>, <code>bigint</code></td>
         <td><code>"18446744073709551615"</code></td>
       </tr>
       <tr>
-        <td><code>f32</code>, <code>f64</code></td>
+        <td><code>f16</code>, <code>f32</code>, <code>f64</code></td>
         <td><code>1.5</code>, <code>"NaN"</code>, <code>"Infinity"</code>, <code>"-Infinity"</code></td>
       </tr>
+      <tr>
+        <td><code>f128</code></td>
+        <td><code>"0.1"</code>, <code>"NaN"</code>, <code>"Infinity"</code>, <code>"-Infinity"</code></td>
+      </tr>
+      <tr><td><code>fixed&lt;P, S&gt;</code></td><td><code>"12.50"</code></td></tr>
+      <tr><td><code>p8</code>, <code>p16</code>, <code>p32</code></td><td><code>0.5</code></td></tr>
       <tr><td><code>char</code>, <code>string</code></td><td><code>"text"</code></td></tr>
       <tr><td><code>uuid</code></td><td><code>"67e55044-10b1-426f-9247-bb680e5fe0c8"</code></td></tr>
       <tr><td><code>date</code></td><td><code>"2026-11-22"</code></td></tr>
@@ -94,8 +100,21 @@
       <code>{'{"1": "10"}'}</code>.
     </li>
     <li>
-      A map whose key isn't an integer, a <code>char</code>, a <code>string</code>, a <code>uuid</code>, a
-      <code>date</code>, a time or an enum is a list of <code>[key, value]</code> pairs.
+      A map whose key isn't an integer, a <code>bigint</code>, a <code>fixed&lt;P, S&gt;</code>, a <code>char</code>, a
+      <code>string</code>, a <code>uuid</code>, a <code>date</code>, a time or an enum is a list of
+      <code>[key, value]</code> pairs.
+    </li>
+    <li>
+      An <code>f128</code> is written as its shortest decimal text so no precision is lost, and a plain number isn't accepted
+      when reading one.
+    </li>
+    <li>
+      A <code>fixed&lt;P, S&gt;</code> is written with <code>S</code> digits after the point (and no point when
+      <code>S</code> is 0). A reader accepts fewer fractional digits or an integer number.
+    </li>
+    <li>
+      A probability is written as a number from 0 to 1, and a reader rounds to the nearest value and rejects numbers
+      outside 0 to 1.
     </li>
     <li>A <code>date</code> is an ISO 8601 calendar date. A year before 0 or after 9999 has a sign.</li>
     <li>A <code>timeofday</code> is an ISO 8601 time, with a fraction of a second only when it isn't 0.</li>
@@ -122,7 +141,8 @@
     </li>
     <li>
       A reader rejects a <code>[N]u8</code> of the wrong length, base-64 that's unpadded or not in its one form, a
-      <code>date</code> not in its one form, & a finite float too large for an <code>f32</code>.
+      <code>date</code> not in its one form, and a finite float too large for an <code>f16</code> or an
+      <code>f32</code>.
     </li>
     <li>A reader also takes at most 64 levels.</li>
   </ul>

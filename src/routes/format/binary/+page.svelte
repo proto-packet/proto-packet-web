@@ -84,8 +84,9 @@
       <code>optional</code>. An optional <code>bool</code> has its presence bit & then its value bit.
     </li>
     <li>
-      The variable-size fields are <code>string</code>, <code>bitset</code>, lists, sets, maps, messages, variants, &
-      the structs, arrays & optional values that aren't fixed-size. An array of <code>bool</code> is a fixed-size field.
+      The variable-size fields are <code>string</code>, <code>bitset</code>, <code>bigint</code>, lists, sets, maps,
+      messages, variants, and the structs, arrays and optional values that aren't fixed-size. An array of
+      <code>bool</code> is a fixed-size field.
     </li>
     <li>A struct that holds itself is variable-size, even through a <code>box</code>.</li>
   </ul>
