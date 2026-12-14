@@ -16,12 +16,12 @@ export const schema_language: LanguageRegistration = {
     { name: 'variable.other.property.pps', match: '\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*:)' },
     {
       name: 'keyword.other.pps',
-      match: '\\b(struct|message|enum|variant|service|import|as|returns|reserved|to|config|box)\\b',
+      match: '\\b(struct|message|enum|variant|service|import|as|returns|reserved|to|config|box|deprecated)\\b',
     },
     {
       name: 'storage.type.primitive.pps',
       match:
-        '\\b(option|map|bool|char|string|uuid|bitset|date|millitime|microtime|nanotime|duration|[ui](8|16|32|64|128)|f32|f64)\\b',
+        '\\b(option|set|map|fixed|bool|char|string|uuid|bitset|bigint|date|timeofday|millitime|microtime|nanotime|duration|[ui](8|16|32|64|128)|f(16|32|64|128)|p(8|16|32))\\b',
     },
     { name: 'entity.name.type.pps', match: '\\b[A-Z][A-Za-z0-9]*\\b' },
     { name: 'constant.numeric.pps', match: '\\b[0-9][0-9_]*\\b' },
